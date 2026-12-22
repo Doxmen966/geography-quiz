@@ -15,7 +15,7 @@
    "TKM",
    "UZB"
   ],
-  "pageviews": 419677,
+  "pageviews": 409677,
   "difficulty": "easy"
  },
  {
@@ -31,7 +31,7 @@
    "LBY",
    "SDN"
   ],
-  "pageviews": 458637,
+  "pageviews": 446879,
   "difficulty": "easy"
  },
  {
@@ -47,7 +47,7 @@
    "MKD",
    "MNE"
   ],
-  "pageviews": 490003,
+  "pageviews": 482964,
   "difficulty": "medium"
  },
  {
@@ -66,7 +66,7 @@
    "NER",
    "TUN"
   ],
-  "pageviews": 320777,
+  "pageviews": 312724,
   "difficulty": "medium"
  },
  {
@@ -81,7 +81,7 @@
    "ESP",
    "FRA"
   ],
-  "pageviews": 322467,
+  "pageviews": 315215,
   "difficulty": "hard"
  },
  {
@@ -98,7 +98,7 @@
    "NAM",
    "ZMB"
   ],
-  "pageviews": 191811,
+  "pageviews": 178589,
   "difficulty": "hard"
  },
  {
@@ -110,7 +110,7 @@
   "subregion": "Caribbean",
   "population": 97118,
   "borders": [],
-  "pageviews": 61649,
+  "pageviews": 60276,
   "difficulty": "expert"
  },
  {
@@ -125,7 +125,7 @@
    "CMR",
    "GAB"
   ],
-  "pageviews": 225389,
+  "pageviews": 225561,
   "difficulty": "expert"
  },
  {
@@ -143,7 +143,7 @@
    "PRY",
    "URY"
   ],
-  "pageviews": 642396,
+  "pageviews": 632617,
   "difficulty": "easy"
  },
  {
@@ -160,7 +160,7 @@
    "IRN",
    "TUR"
   ],
-  "pageviews": 373015,
+  "pageviews": 372730,
   "difficulty": "hard"
  },
  {
@@ -178,7 +178,7 @@
    "RUS",
    "TUR"
   ],
-  "pageviews": 344041,
+  "pageviews": 341471,
   "difficulty": "medium"
  },
  {
@@ -197,7 +197,7 @@
    "SOM",
    "SSD"
   ],
-  "pageviews": 295536,
+  "pageviews": 291762,
   "difficulty": "medium"
  },
  {
@@ -209,7 +209,7 @@
   "subregion": "Australia and New Zealand",
   "population": 25364307,
   "borders": [],
-  "pageviews": 588045,
+  "pageviews": 579058,
   "difficulty": "easy"
  },
  {
@@ -221,7 +221,7 @@
   "subregion": "Caribbean",
   "population": 389482,
   "borders": [],
-  "pageviews": 176526,
+  "pageviews": 176010,
   "difficulty": "expert"
  },
  {
@@ -233,7 +233,7 @@
   "subregion": "Western Asia",
   "population": 1641172,
   "borders": [],
-  "pageviews": 226022,
+  "pageviews": 222961,
   "difficulty": "expert"
  },
  {
@@ -248,7 +248,7 @@
    "IND",
    "MMR"
   ],
-  "pageviews": 250374,
+  "pageviews": 242123,
   "difficulty": "medium"
  },
  {
@@ -260,7 +260,7 @@
   "subregion": "Caribbean",
   "population": 287025,
   "borders": [],
-  "pageviews": 287623,
+  "pageviews": 220747,
   "difficulty": "expert"
  },
  {
@@ -278,7 +278,7 @@
    "RUS",
    "UKR"
   ],
-  "pageviews": 361645,
+  "pageviews": 354261,
   "difficulty": "medium"
  },
  {
@@ -295,7 +295,7 @@
    "LUX",
    "NLD"
   ],
-  "pageviews": 559687,
+  "pageviews": 535041,
   "difficulty": "easy"
  },
  {
@@ -310,7 +310,7 @@
    "GTM",
    "MEX"
   ],
-  "pageviews": 167726,
+  "pageviews": 156938,
   "difficulty": "expert"
  },
  {
@@ -327,7 +327,7 @@
    "NGA",
    "TGO"
   ],
-  "pageviews": 167433,
+  "pageviews": 156264,
   "difficulty": "hard"
  },
  {
@@ -342,7 +342,7 @@
    "CHN",
    "IND"
   ],
-  "pageviews": 189959,
+  "pageviews": 187417,
   "difficulty": "expert"
  },
  {
@@ -360,7 +360,7 @@
    "PER",
    "PRY"
   ],
-  "pageviews": 229978,
+  "pageviews": 225245,
   "difficulty": "hard"
  },
  {
@@ -376,7 +376,7 @@
    "MNE",
    "SRB"
   ],
-  "pageviews": 529076,
+  "pageviews": 505570,
   "difficulty": "medium"
  },
  {
@@ -393,7 +393,7 @@
    "ZMB",
    "ZWE"
   ],
-  "pageviews": 174341,
+  "pageviews": 169722,
   "difficulty": "expert"
  },
  {
@@ -415,7 +415,7 @@
    "URY",
    "VEN"
   ],
-  "pageviews": 544039,
+  "pageviews": 533311,
   "difficulty": "easy"
  },
  {
@@ -429,7 +429,7 @@
   "borders": [
    "MYS"
   ],
-  "pageviews": 169813,
+  "pageviews": 169683,
   "difficulty": "expert"
  },
  {
@@ -447,7 +447,7 @@
    "SRB",
    "TUR"
   ],
-  "pageviews": 439331,
+  "pageviews": 436026,
   "difficulty": "medium"
  },
  {
@@ -466,7 +466,7 @@
    "NER",
    "TGO"
   ],
-  "pageviews": 259351,
+  "pageviews": 240969,
   "difficulty": "hard"
  },
  {
@@ -482,7 +482,7 @@
    "RWA",
    "TZA"
   ],
-  "pageviews": 116761,
+  "pageviews": 111341,
   "difficulty": "expert"
  },
  {
@@ -498,7 +498,7 @@
    "BOL",
    "PER"
   ],
-  "pageviews": 283609,
+  "pageviews": 269350,
   "difficulty": "hard"
  },
  {
@@ -525,7 +525,7 @@
    "TJK",
    "VNM"
   ],
-  "pageviews": 600504,
+  "pageviews": 587691,
   "difficulty": "easy"
  },
  {
@@ -540,7 +540,7 @@
    "NIC",
    "PAN"
   ],
-  "pageviews": 260863,
+  "pageviews": 256850,
   "difficulty": "hard"
  },
  {
@@ -558,7 +558,7 @@
    "LBR",
    "MLI"
   ],
-  "pageviews": 853407,
+  "pageviews": 845035,
   "difficulty": "easy"
  },
  {
@@ -572,7 +572,7 @@
   "borders": [
    "DEU"
   ],
-  "pageviews": 609113,
+  "pageviews": 599294,
   "difficulty": "medium"
  },
  {
@@ -594,7 +594,7 @@
    "NLD",
    "POL"
   ],
-  "pageviews": 3455210,
+  "pageviews": 3399686,
   "difficulty": "easy"
  },
  {
@@ -606,7 +606,7 @@
   "subregion": "Caribbean",
   "population": 71808,
   "borders": [],
-  "pageviews": 98068,
+  "pageviews": 98426,
   "difficulty": "expert"
  },
  {
@@ -620,7 +620,7 @@
   "borders": [
    "HTI"
   ],
-  "pageviews": 227274,
+  "pageviews": 221740,
   "difficulty": "hard"
  },
  {
@@ -636,7 +636,7 @@
    "ETH",
    "SOM"
   ],
-  "pageviews": 122093,
+  "pageviews": 121697,
   "difficulty": "expert"
  },
  {
@@ -651,7 +651,7 @@
    "COL",
    "PER"
   ],
-  "pageviews": 454589,
+  "pageviews": 448428,
   "difficulty": "medium"
  },
  {
@@ -666,7 +666,7 @@
    "GTM",
    "HND"
   ],
-  "pageviews": 141562,
+  "pageviews": 146272,
   "difficulty": "expert"
  },
  {
@@ -682,7 +682,7 @@
    "ETH",
    "SDN"
   ],
-  "pageviews": 223146,
+  "pageviews": 218311,
   "difficulty": "hard"
  },
  {
@@ -697,7 +697,7 @@
    "LVA",
    "RUS"
   ],
-  "pageviews": 338551,
+  "pageviews": 340503,
   "difficulty": "hard"
  },
  {
@@ -712,7 +712,7 @@
    "MOZ",
    "ZAF"
   ],
-  "pageviews": 219931,
+  "pageviews": 208252,
   "difficulty": "expert"
  },
  {
@@ -724,7 +724,7 @@
   "subregion": "Melanesia",
   "population": 889953,
   "borders": [],
-  "pageviews": 195035,
+  "pageviews": 196270,
   "difficulty": "expert"
  },
  {
@@ -740,7 +740,7 @@
    "RUS",
    "SWE"
   ],
-  "pageviews": 472856,
+  "pageviews": 463331,
   "difficulty": "medium"
  },
  {
@@ -761,7 +761,7 @@
    "LUX",
    "MCO"
   ],
-  "pageviews": 846296,
+  "pageviews": 832739,
   "difficulty": "easy"
  },
  {
@@ -777,7 +777,7 @@
    "COG",
    "GNQ"
   ],
-  "pageviews": 115847,
+  "pageviews": 113703,
   "difficulty": "expert"
  },
  {
@@ -791,7 +791,7 @@
   "borders": [
    "SEN"
   ],
-  "pageviews": 166075,
+  "pageviews": 167629,
   "difficulty": "expert"
  },
  {
@@ -808,7 +808,7 @@
    "RUS",
    "TUR"
   ],
-  "pageviews": 427068,
+  "pageviews": 427050,
   "difficulty": "hard"
  },
  {
@@ -824,7 +824,7 @@
    "CIV",
    "TGO"
   ],
-  "pageviews": 308636,
+  "pageviews": 300891,
   "difficulty": "medium"
  },
  {
@@ -836,7 +836,7 @@
   "subregion": "Caribbean",
   "population": 112003,
   "borders": [],
-  "pageviews": 99818,
+  "pageviews": 93353,
   "difficulty": "expert"
  },
  {
@@ -853,7 +853,7 @@
    "MKD",
    "TUR"
   ],
-  "pageviews": 403247,
+  "pageviews": 396209,
   "difficulty": "medium"
  },
  {
@@ -870,7 +870,7 @@
    "MEX",
    "SLV"
   ],
-  "pageviews": 139967,
+  "pageviews": 134681,
   "difficulty": "expert"
  },
  {
@@ -889,7 +889,7 @@
    "SEN",
    "SLE"
   ],
-  "pageviews": 145323,
+  "pageviews": 139087,
   "difficulty": "expert"
  },
  {
@@ -904,7 +904,7 @@
    "GIN",
    "SEN"
   ],
-  "pageviews": 148975,
+  "pageviews": 120354,
   "difficulty": "expert"
  },
  {
@@ -920,7 +920,7 @@
    "SUR",
    "VEN"
   ],
-  "pageviews": 206551,
+  "pageviews": 188625,
   "difficulty": "expert"
  },
  {
@@ -934,7 +934,7 @@
   "borders": [
    "DOM"
   ],
-  "pageviews": 249614,
+  "pageviews": 248599,
   "difficulty": "hard"
  },
  {
@@ -950,7 +950,7 @@
    "NIC",
    "SLV"
   ],
-  "pageviews": 130375,
+  "pageviews": 119066,
   "difficulty": "expert"
  },
  {
@@ -969,7 +969,7 @@
    "NPL",
    "PAK"
   ],
-  "pageviews": 568904,
+  "pageviews": 553855,
   "difficulty": "easy"
  },
  {
@@ -985,7 +985,7 @@
    "PNG",
    "TLS"
   ],
-  "pageviews": 476852,
+  "pageviews": 468446,
   "difficulty": "easy"
  },
  {
@@ -1004,7 +1004,7 @@
    "SYR",
    "TUR"
   ],
-  "pageviews": 336060,
+  "pageviews": 322767,
   "difficulty": "medium"
  },
  {
@@ -1024,7 +1024,7 @@
    "TKM",
    "TUR"
   ],
-  "pageviews": 1545464,
+  "pageviews": 1540762,
   "difficulty": "easy"
  },
  {
@@ -1038,7 +1038,7 @@
   "borders": [
    "GBR"
   ],
-  "pageviews": 429784,
+  "pageviews": 421448,
   "difficulty": "medium"
  },
  {
@@ -1050,7 +1050,7 @@
   "subregion": "Northern Europe",
   "population": 361313,
   "borders": [],
-  "pageviews": 619212,
+  "pageviews": 608138,
   "difficulty": "medium"
  },
  {
@@ -1067,7 +1067,7 @@
    "LBN",
    "SYR"
   ],
-  "pageviews": 681875,
+  "pageviews": 677537,
   "difficulty": "easy"
  },
  {
@@ -1086,7 +1086,7 @@
    "SVN",
    "VAT"
   ],
-  "pageviews": 713252,
+  "pageviews": 700080,
   "difficulty": "easy"
  },
  {
@@ -1098,7 +1098,7 @@
   "subregion": "Caribbean",
   "population": 2948279,
   "borders": [],
-  "pageviews": 167235,
+  "pageviews": 159188,
   "difficulty": "expert"
  },
  {
@@ -1110,7 +1110,7 @@
   "subregion": "Eastern Asia",
   "population": 126264931,
   "borders": [],
-  "pageviews": 578606,
+  "pageviews": 563201,
   "difficulty": "easy"
  },
  {
@@ -1125,7 +1125,7 @@
    "OMN",
    "SAU"
   ],
-  "pageviews": 296269,
+  "pageviews": 297381,
   "difficulty": "medium"
  },
  {
@@ -1142,7 +1142,7 @@
    "SAU",
    "SYR"
   ],
-  "pageviews": 263807,
+  "pageviews": 259363,
   "difficulty": "hard"
  },
  {
@@ -1158,7 +1158,7 @@
    "THA",
    "VNM"
   ],
-  "pageviews": 219856,
+  "pageviews": 214883,
   "difficulty": "hard"
  },
  {
@@ -1177,7 +1177,7 @@
    "NGA",
    "TCD"
   ],
-  "pageviews": 236728,
+  "pageviews": 231085,
   "difficulty": "hard"
  },
  {
@@ -1191,7 +1191,7 @@
   "borders": [
    "USA"
   ],
-  "pageviews": 802963,
+  "pageviews": 785694,
   "difficulty": "easy"
  },
  {
@@ -1203,7 +1203,7 @@
   "subregion": "Western Africa",
   "population": 549935,
   "borders": [],
-  "pageviews": 1362117,
+  "pageviews": 1353251,
   "difficulty": "hard"
  },
  {
@@ -1221,7 +1221,7 @@
    "TKM",
    "UZB"
   ],
-  "pageviews": 569601,
+  "pageviews": 562528,
   "difficulty": "easy"
  },
  {
@@ -1235,7 +1235,7 @@
   "borders": [
    "SAU"
   ],
-  "pageviews": 296487,
+  "pageviews": 288142,
   "difficulty": "hard"
  },
  {
@@ -1253,7 +1253,7 @@
    "TZA",
    "UGA"
   ],
-  "pageviews": 224663,
+  "pageviews": 215925,
   "difficulty": "hard"
  },
  {
@@ -1270,7 +1270,7 @@
    "TJK",
    "UZB"
   ],
-  "pageviews": 321058,
+  "pageviews": 315733,
   "difficulty": "hard"
  },
  {
@@ -1282,7 +1282,7 @@
   "subregion": "Micronesia",
   "population": 117606,
   "borders": [],
-  "pageviews": 121280,
+  "pageviews": 122610,
   "difficulty": "expert"
  },
  {
@@ -1300,7 +1300,7 @@
    "PER",
    "VEN"
   ],
-  "pageviews": 402949,
+  "pageviews": 388604,
   "difficulty": "easy"
  },
  {
@@ -1312,7 +1312,7 @@
   "subregion": "Eastern Africa",
   "population": 850886,
   "borders": [],
-  "pageviews": 111895,
+  "pageviews": 110176,
   "difficulty": "expert"
  },
  {
@@ -1330,7 +1330,7 @@
    "COD",
    "GAB"
   ],
-  "pageviews": 240773,
+  "pageviews": 237076,
   "difficulty": "hard"
  },
  {
@@ -1352,7 +1352,7 @@
    "UGA",
    "ZMB"
   ],
-  "pageviews": 736388,
+  "pageviews": 726319,
   "difficulty": "easy"
  },
  {
@@ -1370,7 +1370,7 @@
    "SRB",
    "SVN"
   ],
-  "pageviews": 502514,
+  "pageviews": 495155,
   "difficulty": "medium"
  },
  {
@@ -1382,7 +1382,7 @@
   "subregion": "Caribbean",
   "population": 11333483,
   "borders": [],
-  "pageviews": 379946,
+  "pageviews": 365958,
   "difficulty": "medium"
  },
  {
@@ -1397,7 +1397,7 @@
    "IRQ",
    "SAU"
   ],
-  "pageviews": 156743,
+  "pageviews": 155006,
   "difficulty": "expert"
  },
  {
@@ -1415,7 +1415,7 @@
    "THA",
    "VNM"
   ],
-  "pageviews": 168777,
+  "pageviews": 163687,
   "difficulty": "expert"
  },
  {
@@ -1429,7 +1429,7 @@
   "borders": [
    "ZAF"
   ],
-  "pageviews": 155602,
+  "pageviews": 147423,
   "difficulty": "expert"
  },
  {
@@ -1446,7 +1446,7 @@
    "LTU",
    "RUS"
   ],
-  "pageviews": 339079,
+  "pageviews": 338078,
   "difficulty": "hard"
  },
  {
@@ -1461,7 +1461,7 @@
    "ISR",
    "SYR"
   ],
-  "pageviews": 357636,
+  "pageviews": 351255,
   "difficulty": "hard"
  },
  {
@@ -1477,7 +1477,7 @@
    "GIN",
    "SLE"
   ],
-  "pageviews": 198010,
+  "pageviews": 188915,
   "difficulty": "expert"
  },
  {
@@ -1496,7 +1496,7 @@
    "TCD",
    "TUN"
   ],
-  "pageviews": 208236,
+  "pageviews": 210133,
   "difficulty": "hard"
  },
  {
@@ -1511,7 +1511,7 @@
    "AUT",
    "CHE"
   ],
-  "pageviews": 641619,
+  "pageviews": 627855,
   "difficulty": "hard"
  },
  {
@@ -1528,7 +1528,7 @@
    "POL",
    "RUS"
   ],
-  "pageviews": 391110,
+  "pageviews": 385651,
   "difficulty": "hard"
  },
  {
@@ -1544,7 +1544,7 @@
    "DEU",
    "FRA"
   ],
-  "pageviews": 492653,
+  "pageviews": 434565,
   "difficulty": "hard"
  },
  {
@@ -1556,7 +1556,7 @@
   "subregion": "Eastern Africa",
   "population": 26969307,
   "borders": [],
-  "pageviews": 275479,
+  "pageviews": 267890,
   "difficulty": "medium"
  },
  {
@@ -1572,7 +1572,7 @@
    "TZA",
    "ZMB"
   ],
-  "pageviews": 104068,
+  "pageviews": 97325,
   "difficulty": "expert"
  },
  {
@@ -1588,7 +1588,7 @@
    "IDN",
    "THA"
   ],
-  "pageviews": 274184,
+  "pageviews": 270034,
   "difficulty": "medium"
  },
  {
@@ -1600,7 +1600,7 @@
   "subregion": "Southern Asia",
   "population": 530953,
   "borders": [],
-  "pageviews": 243127,
+  "pageviews": 231656,
   "difficulty": "expert"
  },
  {
@@ -1620,7 +1620,7 @@
    "NER",
    "SEN"
   ],
-  "pageviews": 178149,
+  "pageviews": 171739,
   "difficulty": "hard"
  },
  {
@@ -1632,7 +1632,7 @@
   "subregion": "Southern Europe",
   "population": 502653,
   "borders": [],
-  "pageviews": 590789,
+  "pageviews": 571144,
   "difficulty": "medium"
  },
  {
@@ -1647,7 +1647,7 @@
    "DZA",
    "ESP"
   ],
-  "pageviews": 748026,
+  "pageviews": 730545,
   "difficulty": "easy"
  },
  {
@@ -1659,7 +1659,7 @@
   "subregion": "Micronesia",
   "population": 58791,
   "borders": [],
-  "pageviews": 97738,
+  "pageviews": 97675,
   "difficulty": "expert"
  },
  {
@@ -1675,7 +1675,7 @@
    "MLI",
    "SEN"
   ],
-  "pageviews": 243132,
+  "pageviews": 240487,
   "difficulty": "hard"
  },
  {
@@ -1687,7 +1687,7 @@
   "subregion": "Eastern Africa",
   "population": 1265711,
   "borders": [],
-  "pageviews": 460755,
+  "pageviews": 450448,
   "difficulty": "expert"
  },
  {
@@ -1703,7 +1703,7 @@
    "GTM",
    "USA"
   ],
-  "pageviews": 421205,
+  "pageviews": 408839,
   "difficulty": "easy"
  },
  {
@@ -1715,7 +1715,7 @@
   "subregion": "Micronesia",
   "population": 113815,
   "borders": [],
-  "pageviews": 72922,
+  "pageviews": 73602,
   "difficulty": "expert"
  },
  {
@@ -1730,7 +1730,7 @@
    "ROU",
    "UKR"
   ],
-  "pageviews": 534946,
+  "pageviews": 528209,
   "difficulty": "medium"
  },
  {
@@ -1744,7 +1744,7 @@
   "borders": [
    "FRA"
   ],
-  "pageviews": 326690,
+  "pageviews": 321339,
   "difficulty": "hard"
  },
  {
@@ -1759,7 +1759,7 @@
    "CHN",
    "RUS"
   ],
-  "pageviews": 281159,
+  "pageviews": 273386,
   "difficulty": "hard"
  },
  {
@@ -1776,7 +1776,7 @@
    "HRV",
    "SRB"
   ],
-  "pageviews": 621836,
+  "pageviews": 627023,
   "difficulty": "medium"
  },
  {
@@ -1795,7 +1795,7 @@
    "ZMB",
    "ZWE"
   ],
-  "pageviews": 165568,
+  "pageviews": 164617,
   "difficulty": "hard"
  },
  {
@@ -1813,7 +1813,7 @@
    "LAO",
    "THA"
   ],
-  "pageviews": 261659,
+  "pageviews": 262445,
   "difficulty": "medium"
  },
  {
@@ -1830,7 +1830,7 @@
    "ZAF",
    "ZMB"
   ],
-  "pageviews": 345118,
+  "pageviews": 328325,
   "difficulty": "hard"
  },
  {
@@ -1842,7 +1842,7 @@
   "subregion": "Micronesia",
   "population": 12581,
   "borders": [],
-  "pageviews": 154338,
+  "pageviews": 148023,
   "difficulty": "expert"
  },
  {
@@ -1857,7 +1857,7 @@
    "CHN",
    "IND"
   ],
-  "pageviews": 239571,
+  "pageviews": 234997,
   "difficulty": "hard"
  },
  {
@@ -1869,7 +1869,7 @@
   "subregion": "Australia and New Zealand",
   "population": 4917000,
   "borders": [],
-  "pageviews": 443328,
+  "pageviews": 433371,
   "difficulty": "medium"
  },
  {
@@ -1884,7 +1884,7 @@
    "CRI",
    "HND"
   ],
-  "pageviews": 169823,
+  "pageviews": 159196,
   "difficulty": "expert"
  },
  {
@@ -1899,7 +1899,7 @@
    "BEL",
    "DEU"
   ],
-  "pageviews": 641151,
+  "pageviews": 627147,
   "difficulty": "easy"
  },
  {
@@ -1919,7 +1919,7 @@
    "NGA",
    "TCD"
   ],
-  "pageviews": 149249,
+  "pageviews": 143344,
   "difficulty": "hard"
  },
  {
@@ -1936,7 +1936,7 @@
    "NER",
    "TCD"
   ],
-  "pageviews": 410127,
+  "pageviews": 373127,
   "difficulty": "easy"
  },
  {
@@ -1952,7 +1952,7 @@
    "KOR",
    "RUS"
   ],
-  "pageviews": 393645,
+  "pageviews": 389297,
   "difficulty": "medium"
  },
  {
@@ -1969,7 +1969,7 @@
    "GRC",
    "SRB"
   ],
-  "pageviews": 383758,
+  "pageviews": 379449,
   "difficulty": "hard"
  },
  {
@@ -1985,7 +1985,7 @@
    "RUS",
    "SWE"
   ],
-  "pageviews": 793750,
+  "pageviews": 779830,
   "difficulty": "easy"
  },
  {
@@ -2001,7 +2001,7 @@
    "SAU",
    "YEM"
   ],
-  "pageviews": 369573,
+  "pageviews": 345658,
   "difficulty": "hard"
  },
  {
@@ -2022,7 +2022,7 @@
    "SVK",
    "SVN"
   ],
-  "pageviews": 1131277,
+  "pageviews": 1105246,
   "difficulty": "easy"
  },
  {
@@ -2036,7 +2036,7 @@
   "borders": [
    "IDN"
   ],
-  "pageviews": 176498,
+  "pageviews": 170085,
   "difficulty": "expert"
  },
  {
@@ -2053,7 +2053,7 @@
    "IND",
    "IRN"
   ],
-  "pageviews": 396792,
+  "pageviews": 389028,
   "difficulty": "easy"
  },
  {
@@ -2065,7 +2065,7 @@
   "subregion": "Micronesia",
   "population": 18008,
   "borders": [],
-  "pageviews": 172586,
+  "pageviews": 168260,
   "difficulty": "expert"
  },
  {
@@ -2080,7 +2080,7 @@
    "COL",
    "CRI"
   ],
-  "pageviews": 209786,
+  "pageviews": 197565,
   "difficulty": "expert"
  },
  {
@@ -2094,7 +2094,7 @@
   "borders": [
    "IDN"
   ],
-  "pageviews": 216380,
+  "pageviews": 211663,
   "difficulty": "hard"
  },
  {
@@ -2110,7 +2110,7 @@
    "BOL",
    "BRA"
   ],
-  "pageviews": 609773,
+  "pageviews": 613811,
   "difficulty": "medium"
  },
  {
@@ -2128,7 +2128,7 @@
    "COL",
    "ECU"
   ],
-  "pageviews": 241580,
+  "pageviews": 239957,
   "difficulty": "hard"
  },
  {
@@ -2140,7 +2140,7 @@
   "subregion": "South-Eastern Asia",
   "population": 108116615,
   "borders": [],
-  "pageviews": 311915,
+  "pageviews": 306555,
   "difficulty": "medium"
  },
  {
@@ -2160,7 +2160,7 @@
    "SVK",
    "UKR"
   ],
-  "pageviews": 612797,
+  "pageviews": 605838,
   "difficulty": "easy"
  },
  {
@@ -2174,7 +2174,7 @@
   "borders": [
    "ESP"
   ],
-  "pageviews": 434061,
+  "pageviews": 425997,
   "difficulty": "medium"
  },
  {
@@ -2191,7 +2191,7 @@
    "TZA",
    "UGA"
   ],
-  "pageviews": 193139,
+  "pageviews": 217926,
   "difficulty": "hard"
  },
  {
@@ -2209,7 +2209,7 @@
    "SRB",
    "UKR"
   ],
-  "pageviews": 540417,
+  "pageviews": 528647,
   "difficulty": "easy"
  },
  {
@@ -2236,7 +2236,7 @@
    "PRK",
    "UKR"
   ],
-  "pageviews": 941875,
+  "pageviews": 930668,
   "difficulty": "easy"
  },
  {
@@ -2248,7 +2248,7 @@
   "subregion": "Melanesia",
   "population": 669823,
   "borders": [],
-  "pageviews": 72024,
+  "pageviews": 72010,
   "difficulty": "expert"
  },
  {
@@ -2269,7 +2269,7 @@
    "TZA",
    "ZWE"
   ],
-  "pageviews": 121247,
+  "pageviews": 120497,
   "difficulty": "expert"
  },
  {
@@ -2281,7 +2281,7 @@
   "subregion": "Polynesia",
   "population": 197097,
   "borders": [],
-  "pageviews": 137075,
+  "pageviews": 131045,
   "difficulty": "expert"
  },
  {
@@ -2295,7 +2295,7 @@
   "borders": [
    "ITA"
   ],
-  "pageviews": 298471,
+  "pageviews": 294365,
   "difficulty": "expert"
  },
  {
@@ -2307,7 +2307,7 @@
   "subregion": "Middle Africa",
   "population": 215056,
   "borders": [],
-  "pageviews": 120021,
+  "pageviews": 100160,
   "difficulty": "expert"
  },
  {
@@ -2327,7 +2327,7 @@
    "QAT",
    "YEM"
   ],
-  "pageviews": 460872,
+  "pageviews": 446461,
   "difficulty": "easy"
  },
  {
@@ -2342,7 +2342,7 @@
    "FIN",
    "NOR"
   ],
-  "pageviews": 564463,
+  "pageviews": 550824,
   "difficulty": "medium"
  },
  {
@@ -2360,7 +2360,7 @@
    "ITA",
    "LIE"
   ],
-  "pageviews": 1205616,
+  "pageviews": 1178096,
   "difficulty": "easy"
  },
  {
@@ -2378,7 +2378,7 @@
    "MLI",
    "MRT"
   ],
-  "pageviews": 398338,
+  "pageviews": 398669,
   "difficulty": "medium"
  },
  {
@@ -2398,8 +2398,8 @@
    "MNE",
    "ROU"
   ],
-  "pageviews": 390018,
-  "difficulty": "hard"
+  "pageviews": 386797,
+  "difficulty": "medium"
  },
  {
   "id": "SYC",
@@ -2410,7 +2410,7 @@
   "subregion": "Eastern Africa",
   "population": 97625,
   "borders": [],
-  "pageviews": 226830,
+  "pageviews": 223602,
   "difficulty": "expert"
  },
  {
@@ -2425,8 +2425,8 @@
    "GIN",
    "LBR"
   ],
-  "pageviews": 187546,
-  "difficulty": "expert"
+  "pageviews": 184408,
+  "difficulty": "hard"
  },
  {
   "id": "ZWE",
@@ -2442,7 +2442,7 @@
    "ZAF",
    "ZMB"
   ],
-  "pageviews": 201430,
+  "pageviews": 194698,
   "difficulty": "hard"
  },
  {
@@ -2454,7 +2454,7 @@
   "subregion": "South-Eastern Asia",
   "population": 5703569,
   "borders": [],
-  "pageviews": 533100,
+  "pageviews": 521870,
   "difficulty": "medium"
  },
  {
@@ -2472,7 +2472,7 @@
    "POL",
    "UKR"
   ],
-  "pageviews": 380314,
+  "pageviews": 351758,
   "difficulty": "hard"
  },
  {
@@ -2489,7 +2489,7 @@
    "HUN",
    "ITA"
   ],
-  "pageviews": 446353,
+  "pageviews": 437910,
   "difficulty": "hard"
  },
  {
@@ -2505,7 +2505,7 @@
    "ETH",
    "KEN"
   ],
-  "pageviews": 235215,
+  "pageviews": 230958,
   "difficulty": "hard"
  },
  {
@@ -2522,7 +2522,7 @@
    "MAR",
    "PRT"
   ],
-  "pageviews": 656298,
+  "pageviews": 655421,
   "difficulty": "easy"
  },
  {
@@ -2534,7 +2534,7 @@
   "subregion": "Southern Asia",
   "population": 21803000,
   "borders": [],
-  "pageviews": 325308,
+  "pageviews": 316281,
   "difficulty": "medium"
  },
  {
@@ -2546,7 +2546,7 @@
   "subregion": "Caribbean",
   "population": 52834,
   "borders": [],
-  "pageviews": 75747,
+  "pageviews": 72981,
   "difficulty": "expert"
  },
  {
@@ -2558,7 +2558,7 @@
   "subregion": "Caribbean",
   "population": 182790,
   "borders": [],
-  "pageviews": 80112,
+  "pageviews": 77677,
   "difficulty": "expert"
  },
  {
@@ -2570,7 +2570,7 @@
   "subregion": "Caribbean",
   "population": 110589,
   "borders": [],
-  "pageviews": 44917,
+  "pageviews": 43899,
   "difficulty": "expert"
  },
  {
@@ -2589,7 +2589,7 @@
    "SWZ",
    "ZWE"
   ],
-  "pageviews": 396165,
+  "pageviews": 386309,
   "difficulty": "easy"
  },
  {
@@ -2609,7 +2609,7 @@
    "SSD",
    "TCD"
   ],
-  "pageviews": 296179,
+  "pageviews": 238656,
   "difficulty": "medium"
  },
  {
@@ -2623,7 +2623,7 @@
   "borders": [
    "PRK"
   ],
-  "pageviews": 316330,
+  "pageviews": 307452,
   "difficulty": "medium"
  },
  {
@@ -2642,8 +2642,8 @@
    "SDN",
    "UGA"
   ],
-  "pageviews": 166844,
-  "difficulty": "hard"
+  "pageviews": 152085,
+  "difficulty": "expert"
  },
  {
   "id": "SUR",
@@ -2657,7 +2657,7 @@
    "BRA",
    "GUY"
   ],
-  "pageviews": 289975,
+  "pageviews": 279426,
   "difficulty": "hard"
  },
  {
@@ -2675,7 +2675,7 @@
    "LBN",
    "TUR"
   ],
-  "pageviews": 351531,
+  "pageviews": 331262,
   "difficulty": "medium"
  },
  {
@@ -2692,7 +2692,7 @@
    "KGZ",
    "UZB"
   ],
-  "pageviews": 199935,
+  "pageviews": 194291,
   "difficulty": "hard"
  },
  {
@@ -2713,7 +2713,7 @@
    "UGA",
    "ZMB"
   ],
-  "pageviews": 304304,
+  "pageviews": 291278,
   "difficulty": "medium"
  },
  {
@@ -2730,7 +2730,7 @@
    "MMR",
    "MYS"
   ],
-  "pageviews": 325487,
+  "pageviews": 315231,
   "difficulty": "medium"
  },
  {
@@ -2746,7 +2746,7 @@
    "BFA",
    "GHA"
   ],
-  "pageviews": 164603,
+  "pageviews": 162143,
   "difficulty": "expert"
  },
  {
@@ -2758,7 +2758,7 @@
   "subregion": "Polynesia",
   "population": 104494,
   "borders": [],
-  "pageviews": 98095,
+  "pageviews": 97318,
   "difficulty": "expert"
  },
  {
@@ -2770,7 +2770,7 @@
   "subregion": "Caribbean",
   "population": 1394973,
   "borders": [],
-  "pageviews": 130989,
+  "pageviews": 126912,
   "difficulty": "expert"
  },
  {
@@ -2789,7 +2789,7 @@
    "NGA",
    "SDN"
   ],
-  "pageviews": 130014,
+  "pageviews": 125361,
   "difficulty": "expert"
  },
  {
@@ -2806,7 +2806,7 @@
    "POL",
    "SVK"
   ],
-  "pageviews": 494093,
+  "pageviews": 487420,
   "difficulty": "medium"
  },
  {
@@ -2821,7 +2821,7 @@
    "DZA",
    "LBY"
   ],
-  "pageviews": 199888,
+  "pageviews": 193870,
   "difficulty": "hard"
  },
  {
@@ -2842,7 +2842,7 @@
    "IRQ",
    "SYR"
   ],
-  "pageviews": 565794,
+  "pageviews": 552711,
   "difficulty": "easy"
  },
  {
@@ -2859,7 +2859,7 @@
    "KAZ",
    "UZB"
   ],
-  "pageviews": 262837,
+  "pageviews": 260055,
   "difficulty": "hard"
  },
  {
@@ -2871,7 +2871,7 @@
   "subregion": "Polynesia",
   "population": 11646,
   "borders": [],
-  "pageviews": 137477,
+  "pageviews": 137377,
   "difficulty": "expert"
  },
  {
@@ -2889,8 +2889,8 @@
    "SSD",
    "TZA"
   ],
-  "pageviews": 245609,
-  "difficulty": "medium"
+  "pageviews": 216368,
+  "difficulty": "hard"
  },
  {
   "id": "UKR",
@@ -2909,7 +2909,7 @@
    "RUS",
    "SVK"
   ],
-  "pageviews": 706229,
+  "pageviews": 677187,
   "difficulty": "easy"
  },
  {
@@ -2929,7 +2929,7 @@
    "SVN",
    "UKR"
   ],
-  "pageviews": 535925,
+  "pageviews": 524836,
   "difficulty": "medium"
  },
  {
@@ -2944,7 +2944,7 @@
    "ARG",
    "BRA"
   ],
-  "pageviews": 300298,
+  "pageviews": 305291,
   "difficulty": "hard"
  },
  {
@@ -2962,7 +2962,7 @@
    "TJK",
    "TKM"
   ],
-  "pageviews": 431803,
+  "pageviews": 423445,
   "difficulty": "easy"
  },
  {
@@ -2974,7 +2974,7 @@
   "subregion": "Melanesia",
   "population": 299882,
   "borders": [],
-  "pageviews": 121987,
+  "pageviews": 118858,
   "difficulty": "expert"
  },
  {
@@ -2988,7 +2988,7 @@
   "borders": [
    "ITA"
   ],
-  "pageviews": 238633,
+  "pageviews": 235578,
   "difficulty": "expert"
  },
  {
@@ -3004,7 +3004,7 @@
    "COL",
    "GUY"
   ],
-  "pageviews": 940423,
+  "pageviews": 890424,
   "difficulty": "easy"
  },
  {
@@ -3019,7 +3019,7 @@
    "OMN",
    "SAU"
   ],
-  "pageviews": 526397,
+  "pageviews": 506249,
   "difficulty": "medium"
  },
  {
@@ -3034,7 +3034,7 @@
    "CAN",
    "MEX"
   ],
-  "pageviews": 1485017,
+  "pageviews": 1459395,
   "difficulty": "easy"
  },
  {
@@ -3048,7 +3048,7 @@
   "borders": [
    "IRL"
   ],
-  "pageviews": 710124,
+  "pageviews": 698428,
   "difficulty": "easy"
  },
  {
@@ -3064,7 +3064,7 @@
    "KHM",
    "LAO"
   ],
-  "pageviews": 419716,
+  "pageviews": 407257,
   "difficulty": "easy"
  },
  {
@@ -3083,7 +3083,7 @@
    "SSD",
    "TCD"
   ],
-  "pageviews": 129281,
+  "pageviews": 126500,
   "difficulty": "expert"
  },
  {
@@ -3095,7 +3095,7 @@
   "subregion": "Southern Europe",
   "population": 1198575,
   "borders": [],
-  "pageviews": 605167,
+  "pageviews": 583427,
   "difficulty": "medium"
  }
 ]
