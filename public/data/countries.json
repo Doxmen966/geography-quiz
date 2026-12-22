@@ -7,6 +7,14 @@
   "region": "Asia",
   "subregion": "Southern Asia",
   "population": 38041754,
+  "borders": [
+   "CHN",
+   "IRN",
+   "PAK",
+   "TJK",
+   "TKM",
+   "UZB"
+  ],
   "pageviews": 419677,
   "difficulty": "easy"
  },
@@ -18,6 +26,11 @@
   "region": "Africa",
   "subregion": "Northern Africa",
   "population": 100388073,
+  "borders": [
+   "ISR",
+   "LBY",
+   "SDN"
+  ],
   "pageviews": 458637,
   "difficulty": "easy"
  },
@@ -29,6 +42,11 @@
   "region": "Europe",
   "subregion": "Southeast Europe",
   "population": 2854191,
+  "borders": [
+   "GRC",
+   "MKD",
+   "MNE"
+  ],
   "pageviews": 490003,
   "difficulty": "medium"
  },
@@ -40,6 +58,14 @@
   "region": "Africa",
   "subregion": "Northern Africa",
   "population": 43053054,
+  "borders": [
+   "LBY",
+   "MAR",
+   "MLI",
+   "MRT",
+   "NER",
+   "TUN"
+  ],
   "pageviews": 320777,
   "difficulty": "medium"
  },
@@ -51,8 +77,12 @@
   "region": "Europe",
   "subregion": "Southern Europe",
   "population": 77142,
+  "borders": [
+   "ESP",
+   "FRA"
+  ],
   "pageviews": 322467,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "AGO",
@@ -62,8 +92,14 @@
   "region": "Africa",
   "subregion": "Middle Africa",
   "population": 31825295,
+  "borders": [
+   "COD",
+   "COG",
+   "NAM",
+   "ZMB"
+  ],
   "pageviews": 191811,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "ATG",
@@ -73,8 +109,9 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "population": 97118,
+  "borders": [],
   "pageviews": 61649,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "GNQ",
@@ -84,8 +121,12 @@
   "region": "Africa",
   "subregion": "Middle Africa",
   "population": 1355986,
+  "borders": [
+   "CMR",
+   "GAB"
+  ],
   "pageviews": 225389,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "ARG",
@@ -95,6 +136,13 @@
   "region": "Americas",
   "subregion": "South America",
   "population": 44938712,
+  "borders": [
+   "BOL",
+   "BRA",
+   "CHL",
+   "PRY",
+   "URY"
+  ],
   "pageviews": 642396,
   "difficulty": "easy"
  },
@@ -106,8 +154,14 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 2957731,
+  "borders": [
+   "AZE",
+   "GEO",
+   "IRN",
+   "TUR"
+  ],
   "pageviews": 373015,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "AZE",
@@ -117,6 +171,13 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 10023318,
+  "borders": [
+   "ARM",
+   "GEO",
+   "IRN",
+   "RUS",
+   "TUR"
+  ],
   "pageviews": 344041,
   "difficulty": "medium"
  },
@@ -128,6 +189,14 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 112078730,
+  "borders": [
+   "DJI",
+   "ERI",
+   "KEN",
+   "SDN",
+   "SOM",
+   "SSD"
+  ],
   "pageviews": 295536,
   "difficulty": "medium"
  },
@@ -139,6 +208,7 @@
   "region": "Oceania",
   "subregion": "Australia and New Zealand",
   "population": 25364307,
+  "borders": [],
   "pageviews": 588045,
   "difficulty": "easy"
  },
@@ -150,8 +220,9 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "population": 389482,
+  "borders": [],
   "pageviews": 176526,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "BHR",
@@ -161,8 +232,9 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 1641172,
+  "borders": [],
   "pageviews": 226022,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "BGD",
@@ -172,6 +244,10 @@
   "region": "Asia",
   "subregion": "Southern Asia",
   "population": 163046161,
+  "borders": [
+   "IND",
+   "MMR"
+  ],
   "pageviews": 250374,
   "difficulty": "medium"
  },
@@ -183,8 +259,9 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "population": 287025,
+  "borders": [],
   "pageviews": 287623,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "BLR",
@@ -194,6 +271,13 @@
   "region": "Europe",
   "subregion": "Eastern Europe",
   "population": 9466856,
+  "borders": [
+   "LTU",
+   "LVA",
+   "POL",
+   "RUS",
+   "UKR"
+  ],
   "pageviews": 361645,
   "difficulty": "medium"
  },
@@ -205,6 +289,12 @@
   "region": "Europe",
   "subregion": "Western Europe",
   "population": 11484055,
+  "borders": [
+   "DEU",
+   "FRA",
+   "LUX",
+   "NLD"
+  ],
   "pageviews": 559687,
   "difficulty": "easy"
  },
@@ -216,8 +306,12 @@
   "region": "Americas",
   "subregion": "Central America",
   "population": 390353,
+  "borders": [
+   "GTM",
+   "MEX"
+  ],
   "pageviews": 167726,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "BEN",
@@ -227,6 +321,12 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 11801151,
+  "borders": [
+   "BFA",
+   "NER",
+   "NGA",
+   "TGO"
+  ],
   "pageviews": 167433,
   "difficulty": "hard"
  },
@@ -238,8 +338,12 @@
   "region": "Asia",
   "subregion": "Southern Asia",
   "population": 763092,
+  "borders": [
+   "CHN",
+   "IND"
+  ],
   "pageviews": 189959,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "BOL",
@@ -249,8 +353,15 @@
   "region": "Americas",
   "subregion": "South America",
   "population": 11513100,
+  "borders": [
+   "ARG",
+   "BRA",
+   "CHL",
+   "PER",
+   "PRY"
+  ],
   "pageviews": 229978,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "BIH",
@@ -260,8 +371,13 @@
   "region": "Europe",
   "subregion": "Southeast Europe",
   "population": 3301000,
+  "borders": [
+   "HRV",
+   "MNE",
+   "SRB"
+  ],
   "pageviews": 529076,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "BWA",
@@ -271,8 +387,14 @@
   "region": "Africa",
   "subregion": "Southern Africa",
   "population": 2303697,
+  "borders": [
+   "NAM",
+   "ZAF",
+   "ZMB",
+   "ZWE"
+  ],
   "pageviews": 174341,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "BRA",
@@ -282,6 +404,17 @@
   "region": "Americas",
   "subregion": "South America",
   "population": 211049527,
+  "borders": [
+   "ARG",
+   "BOL",
+   "COL",
+   "GUY",
+   "PER",
+   "PRY",
+   "SUR",
+   "URY",
+   "VEN"
+  ],
   "pageviews": 544039,
   "difficulty": "easy"
  },
@@ -293,8 +426,11 @@
   "region": "Asia",
   "subregion": "South-Eastern Asia",
   "population": 433285,
+  "borders": [
+   "MYS"
+  ],
   "pageviews": 169813,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "BGR",
@@ -304,8 +440,15 @@
   "region": "Europe",
   "subregion": "Southeast Europe",
   "population": 6975761,
+  "borders": [
+   "GRC",
+   "MKD",
+   "ROU",
+   "SRB",
+   "TUR"
+  ],
   "pageviews": 439331,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "BFA",
@@ -315,8 +458,16 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 20321378,
+  "borders": [
+   "BEN",
+   "CIV",
+   "GHA",
+   "MLI",
+   "NER",
+   "TGO"
+  ],
   "pageviews": 259351,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "BDI",
@@ -326,8 +477,13 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 11530580,
+  "borders": [
+   "COD",
+   "RWA",
+   "TZA"
+  ],
   "pageviews": 116761,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "CHL",
@@ -337,8 +493,13 @@
   "region": "Americas",
   "subregion": "South America",
   "population": 18952038,
+  "borders": [
+   "ARG",
+   "BOL",
+   "PER"
+  ],
   "pageviews": 283609,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "CHN",
@@ -348,6 +509,22 @@
   "region": "Asia",
   "subregion": "Eastern Asia",
   "population": 1397715000,
+  "borders": [
+   "AFG",
+   "BTN",
+   "IND",
+   "KAZ",
+   "KGZ",
+   "LAO",
+   "MMR",
+   "MNG",
+   "NPL",
+   "PAK",
+   "PRK",
+   "RUS",
+   "TJK",
+   "VNM"
+  ],
   "pageviews": 600504,
   "difficulty": "easy"
  },
@@ -359,8 +536,12 @@
   "region": "Americas",
   "subregion": "Central America",
   "population": 5047561,
+  "borders": [
+   "NIC",
+   "PAN"
+  ],
   "pageviews": 260863,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "CIV",
@@ -370,6 +551,13 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 25716544,
+  "borders": [
+   "BFA",
+   "GHA",
+   "GIN",
+   "LBR",
+   "MLI"
+  ],
   "pageviews": 853407,
   "difficulty": "easy"
  },
@@ -381,8 +569,11 @@
   "region": "Europe",
   "subregion": "Northern Europe",
   "population": 5818553,
+  "borders": [
+   "DEU"
+  ],
   "pageviews": 609113,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "DEU",
@@ -392,6 +583,17 @@
   "region": "Europe",
   "subregion": "Western Europe",
   "population": 83132799,
+  "borders": [
+   "AUT",
+   "BEL",
+   "CHE",
+   "CZE",
+   "DNK",
+   "FRA",
+   "LUX",
+   "NLD",
+   "POL"
+  ],
   "pageviews": 3455210,
   "difficulty": "easy"
  },
@@ -403,8 +605,9 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "population": 71808,
+  "borders": [],
   "pageviews": 98068,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "DOM",
@@ -414,8 +617,11 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "population": 10738958,
+  "borders": [
+   "HTI"
+  ],
   "pageviews": 227274,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "DJI",
@@ -425,8 +631,13 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 973560,
+  "borders": [
+   "ERI",
+   "ETH",
+   "SOM"
+  ],
   "pageviews": 122093,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "ECU",
@@ -436,8 +647,12 @@
   "region": "Americas",
   "subregion": "South America",
   "population": 17373662,
+  "borders": [
+   "COL",
+   "PER"
+  ],
   "pageviews": 454589,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "SLV",
@@ -447,8 +662,12 @@
   "region": "Americas",
   "subregion": "Central America",
   "population": 6453553,
+  "borders": [
+   "GTM",
+   "HND"
+  ],
   "pageviews": 141562,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "ERI",
@@ -458,6 +677,11 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 6081196,
+  "borders": [
+   "DJI",
+   "ETH",
+   "SDN"
+  ],
   "pageviews": 223146,
   "difficulty": "hard"
  },
@@ -469,8 +693,12 @@
   "region": "Europe",
   "subregion": "Northern Europe",
   "population": 1326590,
+  "borders": [
+   "LVA",
+   "RUS"
+  ],
   "pageviews": 338551,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "SWZ",
@@ -480,8 +708,12 @@
   "region": "Africa",
   "subregion": "Southern Africa",
   "population": 1148130,
+  "borders": [
+   "MOZ",
+   "ZAF"
+  ],
   "pageviews": 219931,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "FJI",
@@ -491,8 +723,9 @@
   "region": "Oceania",
   "subregion": "Melanesia",
   "population": 889953,
+  "borders": [],
   "pageviews": 195035,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "FIN",
@@ -502,8 +735,13 @@
   "region": "Europe",
   "subregion": "Northern Europe",
   "population": 5520314,
+  "borders": [
+   "NOR",
+   "RUS",
+   "SWE"
+  ],
   "pageviews": 472856,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "FRA",
@@ -513,6 +751,16 @@
   "region": "Europe",
   "subregion": "Western Europe",
   "population": 67059887,
+  "borders": [
+   "AND",
+   "BEL",
+   "CHE",
+   "DEU",
+   "ESP",
+   "ITA",
+   "LUX",
+   "MCO"
+  ],
   "pageviews": 846296,
   "difficulty": "easy"
  },
@@ -524,8 +772,13 @@
   "region": "Africa",
   "subregion": "Middle Africa",
   "population": 2172579,
+  "borders": [
+   "CMR",
+   "COG",
+   "GNQ"
+  ],
   "pageviews": 115847,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "GMB",
@@ -535,8 +788,11 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 2347706,
+  "borders": [
+   "SEN"
+  ],
   "pageviews": 166075,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "GEO",
@@ -546,8 +802,14 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 3720382,
+  "borders": [
+   "ARM",
+   "AZE",
+   "RUS",
+   "TUR"
+  ],
   "pageviews": 427068,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "GHA",
@@ -557,6 +819,11 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 30417856,
+  "borders": [
+   "BFA",
+   "CIV",
+   "TGO"
+  ],
   "pageviews": 308636,
   "difficulty": "medium"
  },
@@ -568,8 +835,9 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "population": 112003,
+  "borders": [],
   "pageviews": 99818,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "GRC",
@@ -579,6 +847,12 @@
   "region": "Europe",
   "subregion": "Southern Europe",
   "population": 10716322,
+  "borders": [
+   "ALB",
+   "BGR",
+   "MKD",
+   "TUR"
+  ],
   "pageviews": 403247,
   "difficulty": "medium"
  },
@@ -590,8 +864,14 @@
   "region": "Americas",
   "subregion": "Central America",
   "population": 16604026,
+  "borders": [
+   "BLZ",
+   "HND",
+   "MEX",
+   "SLV"
+  ],
   "pageviews": 139967,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "GIN",
@@ -601,8 +881,16 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 12771246,
+  "borders": [
+   "CIV",
+   "GNB",
+   "LBR",
+   "MLI",
+   "SEN",
+   "SLE"
+  ],
   "pageviews": 145323,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "GNB",
@@ -612,8 +900,12 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 1920922,
+  "borders": [
+   "GIN",
+   "SEN"
+  ],
   "pageviews": 148975,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "GUY",
@@ -623,8 +915,13 @@
   "region": "Americas",
   "subregion": "South America",
   "population": 782766,
+  "borders": [
+   "BRA",
+   "SUR",
+   "VEN"
+  ],
   "pageviews": 206551,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "HTI",
@@ -634,8 +931,11 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "population": 11263077,
+  "borders": [
+   "DOM"
+  ],
   "pageviews": 249614,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "HND",
@@ -645,8 +945,13 @@
   "region": "Americas",
   "subregion": "Central America",
   "population": 9746117,
+  "borders": [
+   "GTM",
+   "NIC",
+   "SLV"
+  ],
   "pageviews": 130375,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "IND",
@@ -656,6 +961,14 @@
   "region": "Asia",
   "subregion": "Southern Asia",
   "population": 1366417754,
+  "borders": [
+   "BGD",
+   "BTN",
+   "CHN",
+   "MMR",
+   "NPL",
+   "PAK"
+  ],
   "pageviews": 568904,
   "difficulty": "easy"
  },
@@ -667,6 +980,11 @@
   "region": "Asia",
   "subregion": "South-Eastern Asia",
   "population": 270625568,
+  "borders": [
+   "MYS",
+   "PNG",
+   "TLS"
+  ],
   "pageviews": 476852,
   "difficulty": "easy"
  },
@@ -678,8 +996,16 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 39309783,
+  "borders": [
+   "IRN",
+   "JOR",
+   "KWT",
+   "SAU",
+   "SYR",
+   "TUR"
+  ],
   "pageviews": 336060,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "IRN",
@@ -689,6 +1015,15 @@
   "region": "Asia",
   "subregion": "Southern Asia",
   "population": 82913906,
+  "borders": [
+   "AFG",
+   "ARM",
+   "AZE",
+   "IRQ",
+   "PAK",
+   "TKM",
+   "TUR"
+  ],
   "pageviews": 1545464,
   "difficulty": "easy"
  },
@@ -700,6 +1035,9 @@
   "region": "Europe",
   "subregion": "Northern Europe",
   "population": 4941444,
+  "borders": [
+   "GBR"
+  ],
   "pageviews": 429784,
   "difficulty": "medium"
  },
@@ -711,8 +1049,9 @@
   "region": "Europe",
   "subregion": "Northern Europe",
   "population": 361313,
+  "borders": [],
   "pageviews": 619212,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "ISR",
@@ -722,6 +1061,12 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 9053300,
+  "borders": [
+   "EGY",
+   "JOR",
+   "LBN",
+   "SYR"
+  ],
   "pageviews": 681875,
   "difficulty": "easy"
  },
@@ -733,6 +1078,14 @@
   "region": "Europe",
   "subregion": "Southern Europe",
   "population": 60297396,
+  "borders": [
+   "AUT",
+   "CHE",
+   "FRA",
+   "SMR",
+   "SVN",
+   "VAT"
+  ],
   "pageviews": 713252,
   "difficulty": "easy"
  },
@@ -744,8 +1097,9 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "population": 2948279,
+  "borders": [],
   "pageviews": 167235,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "JPN",
@@ -755,6 +1109,7 @@
   "region": "Asia",
   "subregion": "Eastern Asia",
   "population": 126264931,
+  "borders": [],
   "pageviews": 578606,
   "difficulty": "easy"
  },
@@ -766,6 +1121,10 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 29161922,
+  "borders": [
+   "OMN",
+   "SAU"
+  ],
   "pageviews": 296269,
   "difficulty": "medium"
  },
@@ -777,8 +1136,14 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 10101694,
+  "borders": [
+   "IRQ",
+   "ISR",
+   "SAU",
+   "SYR"
+  ],
   "pageviews": 263807,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "KHM",
@@ -788,8 +1153,13 @@
   "region": "Asia",
   "subregion": "South-Eastern Asia",
   "population": 16486542,
+  "borders": [
+   "LAO",
+   "THA",
+   "VNM"
+  ],
   "pageviews": 219856,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "CMR",
@@ -799,8 +1169,16 @@
   "region": "Africa",
   "subregion": "Middle Africa",
   "population": 25876380,
+  "borders": [
+   "CAF",
+   "COG",
+   "GAB",
+   "GNQ",
+   "NGA",
+   "TCD"
+  ],
   "pageviews": 236728,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "CAN",
@@ -810,6 +1188,9 @@
   "region": "Americas",
   "subregion": "North America",
   "population": 37589262,
+  "borders": [
+   "USA"
+  ],
   "pageviews": 802963,
   "difficulty": "easy"
  },
@@ -821,8 +1202,9 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 549935,
+  "borders": [],
   "pageviews": 1362117,
-  "difficulty": "easy"
+  "difficulty": "hard"
  },
  {
   "id": "KAZ",
@@ -832,6 +1214,13 @@
   "region": "Asia",
   "subregion": "Central Asia",
   "population": 18513930,
+  "borders": [
+   "CHN",
+   "KGZ",
+   "RUS",
+   "TKM",
+   "UZB"
+  ],
   "pageviews": 569601,
   "difficulty": "easy"
  },
@@ -843,8 +1232,11 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 2832067,
+  "borders": [
+   "SAU"
+  ],
   "pageviews": 296487,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "KEN",
@@ -854,8 +1246,15 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 52573973,
+  "borders": [
+   "ETH",
+   "SOM",
+   "SSD",
+   "TZA",
+   "UGA"
+  ],
   "pageviews": 224663,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "KGZ",
@@ -865,8 +1264,14 @@
   "region": "Asia",
   "subregion": "Central Asia",
   "population": 6456900,
+  "borders": [
+   "CHN",
+   "KAZ",
+   "TJK",
+   "UZB"
+  ],
   "pageviews": 321058,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "KIR",
@@ -876,8 +1281,9 @@
   "region": "Oceania",
   "subregion": "Micronesia",
   "population": 117606,
+  "borders": [],
   "pageviews": 121280,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "COL",
@@ -887,6 +1293,13 @@
   "region": "Americas",
   "subregion": "South America",
   "population": 50339443,
+  "borders": [
+   "BRA",
+   "ECU",
+   "PAN",
+   "PER",
+   "VEN"
+  ],
   "pageviews": 402949,
   "difficulty": "easy"
  },
@@ -898,8 +1311,9 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 850886,
+  "borders": [],
   "pageviews": 111895,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "COG",
@@ -909,8 +1323,15 @@
   "region": "Africa",
   "subregion": "Middle Africa",
   "population": 5380508,
+  "borders": [
+   "AGO",
+   "CAF",
+   "CMR",
+   "COD",
+   "GAB"
+  ],
   "pageviews": 240773,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "COD",
@@ -920,6 +1341,17 @@
   "region": "Africa",
   "subregion": "Middle Africa",
   "population": 86790567,
+  "borders": [
+   "AGO",
+   "BDI",
+   "CAF",
+   "COG",
+   "RWA",
+   "SSD",
+   "TZA",
+   "UGA",
+   "ZMB"
+  ],
   "pageviews": 736388,
   "difficulty": "easy"
  },
@@ -931,8 +1363,15 @@
   "region": "Europe",
   "subregion": "Southeast Europe",
   "population": 4067500,
+  "borders": [
+   "BIH",
+   "HUN",
+   "MNE",
+   "SRB",
+   "SVN"
+  ],
   "pageviews": 502514,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "CUB",
@@ -942,6 +1381,7 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "population": 11333483,
+  "borders": [],
   "pageviews": 379946,
   "difficulty": "medium"
  },
@@ -953,8 +1393,12 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 4207083,
+  "borders": [
+   "IRQ",
+   "SAU"
+  ],
   "pageviews": 156743,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "LAO",
@@ -964,8 +1408,15 @@
   "region": "Asia",
   "subregion": "South-Eastern Asia",
   "population": 7169455,
+  "borders": [
+   "CHN",
+   "KHM",
+   "MMR",
+   "THA",
+   "VNM"
+  ],
   "pageviews": 168777,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "LSO",
@@ -975,8 +1426,11 @@
   "region": "Africa",
   "subregion": "Southern Africa",
   "population": 2125268,
+  "borders": [
+   "ZAF"
+  ],
   "pageviews": 155602,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "LVA",
@@ -986,8 +1440,14 @@
   "region": "Europe",
   "subregion": "Northern Europe",
   "population": 1912789,
+  "borders": [
+   "BLR",
+   "EST",
+   "LTU",
+   "RUS"
+  ],
   "pageviews": 339079,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "LBN",
@@ -997,8 +1457,12 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 6855713,
+  "borders": [
+   "ISR",
+   "SYR"
+  ],
   "pageviews": 357636,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "LBR",
@@ -1008,8 +1472,13 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 4937374,
+  "borders": [
+   "CIV",
+   "GIN",
+   "SLE"
+  ],
   "pageviews": 198010,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "LBY",
@@ -1019,6 +1488,14 @@
   "region": "Africa",
   "subregion": "Northern Africa",
   "population": 6777452,
+  "borders": [
+   "DZA",
+   "EGY",
+   "NER",
+   "SDN",
+   "TCD",
+   "TUN"
+  ],
   "pageviews": 208236,
   "difficulty": "hard"
  },
@@ -1030,8 +1507,12 @@
   "region": "Europe",
   "subregion": "Western Europe",
   "population": 38019,
+  "borders": [
+   "AUT",
+   "CHE"
+  ],
   "pageviews": 641619,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "LTU",
@@ -1041,8 +1522,14 @@
   "region": "Europe",
   "subregion": "Northern Europe",
   "population": 2786844,
+  "borders": [
+   "BLR",
+   "LVA",
+   "POL",
+   "RUS"
+  ],
   "pageviews": 391110,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "LUX",
@@ -1052,8 +1539,13 @@
   "region": "Europe",
   "subregion": "Western Europe",
   "population": 619896,
+  "borders": [
+   "BEL",
+   "DEU",
+   "FRA"
+  ],
   "pageviews": 492653,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "MDG",
@@ -1063,6 +1555,7 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 26969307,
+  "borders": [],
   "pageviews": 275479,
   "difficulty": "medium"
  },
@@ -1074,8 +1567,13 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 18628747,
+  "borders": [
+   "MOZ",
+   "TZA",
+   "ZMB"
+  ],
   "pageviews": 104068,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "MYS",
@@ -1085,6 +1583,11 @@
   "region": "Asia",
   "subregion": "South-Eastern Asia",
   "population": 31949777,
+  "borders": [
+   "BRN",
+   "IDN",
+   "THA"
+  ],
   "pageviews": 274184,
   "difficulty": "medium"
  },
@@ -1096,8 +1599,9 @@
   "region": "Asia",
   "subregion": "Southern Asia",
   "population": 530953,
+  "borders": [],
   "pageviews": 243127,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "MLI",
@@ -1107,8 +1611,17 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 19658031,
+  "borders": [
+   "BFA",
+   "CIV",
+   "DZA",
+   "GIN",
+   "MRT",
+   "NER",
+   "SEN"
+  ],
   "pageviews": 178149,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "MLT",
@@ -1118,8 +1631,9 @@
   "region": "Europe",
   "subregion": "Southern Europe",
   "population": 502653,
+  "borders": [],
   "pageviews": 590789,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "MAR",
@@ -1129,6 +1643,10 @@
   "region": "Africa",
   "subregion": "Northern Africa",
   "population": 36471769,
+  "borders": [
+   "DZA",
+   "ESP"
+  ],
   "pageviews": 748026,
   "difficulty": "easy"
  },
@@ -1140,8 +1658,9 @@
   "region": "Oceania",
   "subregion": "Micronesia",
   "population": 58791,
+  "borders": [],
   "pageviews": 97738,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "MRT",
@@ -1151,8 +1670,13 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 4525696,
+  "borders": [
+   "DZA",
+   "MLI",
+   "SEN"
+  ],
   "pageviews": 243132,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "MUS",
@@ -1162,8 +1686,9 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 1265711,
+  "borders": [],
   "pageviews": 460755,
-  "difficulty": "medium"
+  "difficulty": "expert"
  },
  {
   "id": "MEX",
@@ -1173,6 +1698,11 @@
   "region": "Americas",
   "subregion": "North America",
   "population": 127575529,
+  "borders": [
+   "BLZ",
+   "GTM",
+   "USA"
+  ],
   "pageviews": 421205,
   "difficulty": "easy"
  },
@@ -1184,8 +1714,9 @@
   "region": "Oceania",
   "subregion": "Micronesia",
   "population": 113815,
+  "borders": [],
   "pageviews": 72922,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "MDA",
@@ -1195,8 +1726,12 @@
   "region": "Europe",
   "subregion": "Eastern Europe",
   "population": 2657637,
+  "borders": [
+   "ROU",
+   "UKR"
+  ],
   "pageviews": 534946,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "MCO",
@@ -1206,8 +1741,11 @@
   "region": "Europe",
   "subregion": "Western Europe",
   "population": 38964,
+  "borders": [
+   "FRA"
+  ],
   "pageviews": 326690,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "MNG",
@@ -1217,8 +1755,12 @@
   "region": "Asia",
   "subregion": "Eastern Asia",
   "population": 3225167,
+  "borders": [
+   "CHN",
+   "RUS"
+  ],
   "pageviews": 281159,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "MNE",
@@ -1228,8 +1770,14 @@
   "region": "Europe",
   "subregion": "Southeast Europe",
   "population": 622137,
+  "borders": [
+   "ALB",
+   "BIH",
+   "HRV",
+   "SRB"
+  ],
   "pageviews": 621836,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "MOZ",
@@ -1239,6 +1787,14 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 30366036,
+  "borders": [
+   "MWI",
+   "SWZ",
+   "TZA",
+   "ZAF",
+   "ZMB",
+   "ZWE"
+  ],
   "pageviews": 165568,
   "difficulty": "hard"
  },
@@ -1250,6 +1806,13 @@
   "region": "Asia",
   "subregion": "South-Eastern Asia",
   "population": 54045420,
+  "borders": [
+   "BGD",
+   "CHN",
+   "IND",
+   "LAO",
+   "THA"
+  ],
   "pageviews": 261659,
   "difficulty": "medium"
  },
@@ -1261,8 +1824,14 @@
   "region": "Africa",
   "subregion": "Southern Africa",
   "population": 2494530,
+  "borders": [
+   "AGO",
+   "BWA",
+   "ZAF",
+   "ZMB"
+  ],
   "pageviews": 345118,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "NRU",
@@ -1272,8 +1841,9 @@
   "region": "Oceania",
   "subregion": "Micronesia",
   "population": 12581,
+  "borders": [],
   "pageviews": 154338,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "NPL",
@@ -1283,8 +1853,12 @@
   "region": "Asia",
   "subregion": "Southern Asia",
   "population": 28608710,
+  "borders": [
+   "CHN",
+   "IND"
+  ],
   "pageviews": 239571,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "NZL",
@@ -1294,6 +1868,7 @@
   "region": "Oceania",
   "subregion": "Australia and New Zealand",
   "population": 4917000,
+  "borders": [],
   "pageviews": 443328,
   "difficulty": "medium"
  },
@@ -1305,8 +1880,12 @@
   "region": "Americas",
   "subregion": "Central America",
   "population": 6545502,
+  "borders": [
+   "CRI",
+   "HND"
+  ],
   "pageviews": 169823,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "NLD",
@@ -1316,6 +1895,10 @@
   "region": "Europe",
   "subregion": "Western Europe",
   "population": 17332850,
+  "borders": [
+   "BEL",
+   "DEU"
+  ],
   "pageviews": 641151,
   "difficulty": "easy"
  },
@@ -1327,6 +1910,15 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 23310715,
+  "borders": [
+   "BEN",
+   "BFA",
+   "DZA",
+   "LBY",
+   "MLI",
+   "NGA",
+   "TCD"
+  ],
   "pageviews": 149249,
   "difficulty": "hard"
  },
@@ -1338,6 +1930,12 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 200963599,
+  "borders": [
+   "BEN",
+   "CMR",
+   "NER",
+   "TCD"
+  ],
   "pageviews": 410127,
   "difficulty": "easy"
  },
@@ -1349,8 +1947,13 @@
   "region": "Asia",
   "subregion": "Eastern Asia",
   "population": 25666161,
+  "borders": [
+   "CHN",
+   "KOR",
+   "RUS"
+  ],
   "pageviews": 393645,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "MKD",
@@ -1360,8 +1963,14 @@
   "region": "Europe",
   "subregion": "Southeast Europe",
   "population": 2083459,
+  "borders": [
+   "ALB",
+   "BGR",
+   "GRC",
+   "SRB"
+  ],
   "pageviews": 383758,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "NOR",
@@ -1371,6 +1980,11 @@
   "region": "Europe",
   "subregion": "Northern Europe",
   "population": 5347896,
+  "borders": [
+   "FIN",
+   "RUS",
+   "SWE"
+  ],
   "pageviews": 793750,
   "difficulty": "easy"
  },
@@ -1382,8 +1996,13 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 4974986,
+  "borders": [
+   "ARE",
+   "SAU",
+   "YEM"
+  ],
   "pageviews": 369573,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "AUT",
@@ -1393,6 +2012,16 @@
   "region": "Europe",
   "subregion": "Central Europe",
   "population": 8877067,
+  "borders": [
+   "CHE",
+   "CZE",
+   "DEU",
+   "HUN",
+   "ITA",
+   "LIE",
+   "SVK",
+   "SVN"
+  ],
   "pageviews": 1131277,
   "difficulty": "easy"
  },
@@ -1404,8 +2033,11 @@
   "region": "Asia",
   "subregion": "South-Eastern Asia",
   "population": 1293119,
+  "borders": [
+   "IDN"
+  ],
   "pageviews": 176498,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "PAK",
@@ -1415,6 +2047,12 @@
   "region": "Asia",
   "subregion": "Southern Asia",
   "population": 216565318,
+  "borders": [
+   "AFG",
+   "CHN",
+   "IND",
+   "IRN"
+  ],
   "pageviews": 396792,
   "difficulty": "easy"
  },
@@ -1426,8 +2064,9 @@
   "region": "Oceania",
   "subregion": "Micronesia",
   "population": 18008,
+  "borders": [],
   "pageviews": 172586,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "PAN",
@@ -1437,8 +2076,12 @@
   "region": "Americas",
   "subregion": "Central America",
   "population": 4246439,
+  "borders": [
+   "COL",
+   "CRI"
+  ],
   "pageviews": 209786,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "PNG",
@@ -1448,8 +2091,11 @@
   "region": "Oceania",
   "subregion": "Melanesia",
   "population": 8776109,
+  "borders": [
+   "IDN"
+  ],
   "pageviews": 216380,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "PRY",
@@ -1459,8 +2105,13 @@
   "region": "Americas",
   "subregion": "South America",
   "population": 7044636,
+  "borders": [
+   "ARG",
+   "BOL",
+   "BRA"
+  ],
   "pageviews": 609773,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "PER",
@@ -1470,8 +2121,15 @@
   "region": "Americas",
   "subregion": "South America",
   "population": 32510453,
+  "borders": [
+   "BOL",
+   "BRA",
+   "CHL",
+   "COL",
+   "ECU"
+  ],
   "pageviews": 241580,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "PHL",
@@ -1481,8 +2139,9 @@
   "region": "Asia",
   "subregion": "South-Eastern Asia",
   "population": 108116615,
+  "borders": [],
   "pageviews": 311915,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "POL",
@@ -1492,6 +2151,15 @@
   "region": "Europe",
   "subregion": "Central Europe",
   "population": 37970874,
+  "borders": [
+   "BLR",
+   "CZE",
+   "DEU",
+   "LTU",
+   "RUS",
+   "SVK",
+   "UKR"
+  ],
   "pageviews": 612797,
   "difficulty": "easy"
  },
@@ -1503,8 +2171,11 @@
   "region": "Europe",
   "subregion": "Southern Europe",
   "population": 10269417,
+  "borders": [
+   "ESP"
+  ],
   "pageviews": 434061,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "RWA",
@@ -1514,8 +2185,14 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 12626950,
+  "borders": [
+   "BDI",
+   "COD",
+   "TZA",
+   "UGA"
+  ],
   "pageviews": 193139,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "ROU",
@@ -1525,6 +2202,13 @@
   "region": "Europe",
   "subregion": "Southeast Europe",
   "population": 19356544,
+  "borders": [
+   "BGR",
+   "HUN",
+   "MDA",
+   "SRB",
+   "UKR"
+  ],
   "pageviews": 540417,
   "difficulty": "easy"
  },
@@ -1536,6 +2220,22 @@
   "region": "Europe",
   "subregion": "Eastern Europe",
   "population": 144373535,
+  "borders": [
+   "AZE",
+   "BLR",
+   "CHN",
+   "EST",
+   "FIN",
+   "GEO",
+   "KAZ",
+   "LTU",
+   "LVA",
+   "MNG",
+   "NOR",
+   "POL",
+   "PRK",
+   "UKR"
+  ],
   "pageviews": 941875,
   "difficulty": "easy"
  },
@@ -1547,8 +2247,9 @@
   "region": "Oceania",
   "subregion": "Melanesia",
   "population": 669823,
+  "borders": [],
   "pageviews": 72024,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "ZMB",
@@ -1558,8 +2259,18 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 17861030,
+  "borders": [
+   "AGO",
+   "BWA",
+   "COD",
+   "MOZ",
+   "MWI",
+   "NAM",
+   "TZA",
+   "ZWE"
+  ],
   "pageviews": 121247,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "WSM",
@@ -1569,8 +2280,9 @@
   "region": "Oceania",
   "subregion": "Polynesia",
   "population": 197097,
+  "borders": [],
   "pageviews": 137075,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "SMR",
@@ -1580,8 +2292,11 @@
   "region": "Europe",
   "subregion": "Southern Europe",
   "population": 33860,
+  "borders": [
+   "ITA"
+  ],
   "pageviews": 298471,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "STP",
@@ -1591,8 +2306,9 @@
   "region": "Africa",
   "subregion": "Middle Africa",
   "population": 215056,
+  "borders": [],
   "pageviews": 120021,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "SAU",
@@ -1602,6 +2318,15 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 34268528,
+  "borders": [
+   "ARE",
+   "IRQ",
+   "JOR",
+   "KWT",
+   "OMN",
+   "QAT",
+   "YEM"
+  ],
   "pageviews": 460872,
   "difficulty": "easy"
  },
@@ -1613,8 +2338,12 @@
   "region": "Europe",
   "subregion": "Northern Europe",
   "population": 10285453,
+  "borders": [
+   "FIN",
+   "NOR"
+  ],
   "pageviews": 564463,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "CHE",
@@ -1624,6 +2353,13 @@
   "region": "Europe",
   "subregion": "Western Europe",
   "population": 8574832,
+  "borders": [
+   "AUT",
+   "DEU",
+   "FRA",
+   "ITA",
+   "LIE"
+  ],
   "pageviews": 1205616,
   "difficulty": "easy"
  },
@@ -1635,8 +2371,15 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 16296364,
+  "borders": [
+   "GIN",
+   "GMB",
+   "GNB",
+   "MLI",
+   "MRT"
+  ],
   "pageviews": 398338,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "SRB",
@@ -1646,8 +2389,17 @@
   "region": "Europe",
   "subregion": "Southeast Europe",
   "population": 6944975,
+  "borders": [
+   "BGR",
+   "BIH",
+   "HRV",
+   "HUN",
+   "MKD",
+   "MNE",
+   "ROU"
+  ],
   "pageviews": 390018,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "SYC",
@@ -1657,8 +2409,9 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 97625,
+  "borders": [],
   "pageviews": 226830,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "SLE",
@@ -1668,8 +2421,12 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 7813215,
+  "borders": [
+   "GIN",
+   "LBR"
+  ],
   "pageviews": 187546,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "ZWE",
@@ -1679,8 +2436,14 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 14645468,
+  "borders": [
+   "BWA",
+   "MOZ",
+   "ZAF",
+   "ZMB"
+  ],
   "pageviews": 201430,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "SGP",
@@ -1690,8 +2453,9 @@
   "region": "Asia",
   "subregion": "South-Eastern Asia",
   "population": 5703569,
+  "borders": [],
   "pageviews": 533100,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "SVK",
@@ -1701,8 +2465,15 @@
   "region": "Europe",
   "subregion": "Central Europe",
   "population": 5454073,
+  "borders": [
+   "AUT",
+   "CZE",
+   "HUN",
+   "POL",
+   "UKR"
+  ],
   "pageviews": 380314,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "SVN",
@@ -1712,8 +2483,14 @@
   "region": "Europe",
   "subregion": "Central Europe",
   "population": 2087946,
+  "borders": [
+   "AUT",
+   "HRV",
+   "HUN",
+   "ITA"
+  ],
   "pageviews": 446353,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "SOM",
@@ -1723,8 +2500,13 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 10192317.3,
+  "borders": [
+   "DJI",
+   "ETH",
+   "KEN"
+  ],
   "pageviews": 235215,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "ESP",
@@ -1734,6 +2516,12 @@
   "region": "Europe",
   "subregion": "Southern Europe",
   "population": 47076781,
+  "borders": [
+   "AND",
+   "FRA",
+   "MAR",
+   "PRT"
+  ],
   "pageviews": 656298,
   "difficulty": "easy"
  },
@@ -1745,6 +2533,7 @@
   "region": "Asia",
   "subregion": "Southern Asia",
   "population": 21803000,
+  "borders": [],
   "pageviews": 325308,
   "difficulty": "medium"
  },
@@ -1756,8 +2545,9 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "population": 52834,
+  "borders": [],
   "pageviews": 75747,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "LCA",
@@ -1767,8 +2557,9 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "population": 182790,
+  "borders": [],
   "pageviews": 80112,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "VCT",
@@ -1778,8 +2569,9 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "population": 110589,
+  "borders": [],
   "pageviews": 44917,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "ZAF",
@@ -1789,6 +2581,14 @@
   "region": "Africa",
   "subregion": "Southern Africa",
   "population": 58558270,
+  "borders": [
+   "BWA",
+   "LSO",
+   "MOZ",
+   "NAM",
+   "SWZ",
+   "ZWE"
+  ],
   "pageviews": 396165,
   "difficulty": "easy"
  },
@@ -1800,6 +2600,15 @@
   "region": "Africa",
   "subregion": "Northern Africa",
   "population": 42813238,
+  "borders": [
+   "CAF",
+   "EGY",
+   "ERI",
+   "ETH",
+   "LBY",
+   "SSD",
+   "TCD"
+  ],
   "pageviews": 296179,
   "difficulty": "medium"
  },
@@ -1811,6 +2620,9 @@
   "region": "Asia",
   "subregion": "Eastern Asia",
   "population": 51709098,
+  "borders": [
+   "PRK"
+  ],
   "pageviews": 316330,
   "difficulty": "medium"
  },
@@ -1822,6 +2634,14 @@
   "region": "Africa",
   "subregion": "Middle Africa",
   "population": 11062113,
+  "borders": [
+   "CAF",
+   "COD",
+   "ETH",
+   "KEN",
+   "SDN",
+   "UGA"
+  ],
   "pageviews": 166844,
   "difficulty": "hard"
  },
@@ -1833,8 +2653,12 @@
   "region": "Americas",
   "subregion": "South America",
   "population": 581363,
+  "borders": [
+   "BRA",
+   "GUY"
+  ],
   "pageviews": 289975,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "SYR",
@@ -1844,6 +2668,13 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 17070135,
+  "borders": [
+   "IRQ",
+   "ISR",
+   "JOR",
+   "LBN",
+   "TUR"
+  ],
   "pageviews": 351531,
   "difficulty": "medium"
  },
@@ -1855,6 +2686,12 @@
   "region": "Asia",
   "subregion": "Central Asia",
   "population": 9321018,
+  "borders": [
+   "AFG",
+   "CHN",
+   "KGZ",
+   "UZB"
+  ],
   "pageviews": 199935,
   "difficulty": "hard"
  },
@@ -1866,6 +2703,16 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 58005463,
+  "borders": [
+   "BDI",
+   "COD",
+   "KEN",
+   "MOZ",
+   "MWI",
+   "RWA",
+   "UGA",
+   "ZMB"
+  ],
   "pageviews": 304304,
   "difficulty": "medium"
  },
@@ -1877,8 +2724,14 @@
   "region": "Asia",
   "subregion": "South-Eastern Asia",
   "population": 69625582,
+  "borders": [
+   "KHM",
+   "LAO",
+   "MMR",
+   "MYS"
+  ],
   "pageviews": 325487,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "TGO",
@@ -1888,8 +2741,13 @@
   "region": "Africa",
   "subregion": "Western Africa",
   "population": 8082366,
+  "borders": [
+   "BEN",
+   "BFA",
+   "GHA"
+  ],
   "pageviews": 164603,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "TON",
@@ -1899,8 +2757,9 @@
   "region": "Oceania",
   "subregion": "Polynesia",
   "population": 104494,
+  "borders": [],
   "pageviews": 98095,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "TTO",
@@ -1910,8 +2769,9 @@
   "region": "Americas",
   "subregion": "Caribbean",
   "population": 1394973,
+  "borders": [],
   "pageviews": 130989,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "TCD",
@@ -1921,8 +2781,16 @@
   "region": "Africa",
   "subregion": "Middle Africa",
   "population": 15946876,
+  "borders": [
+   "CAF",
+   "CMR",
+   "LBY",
+   "NER",
+   "NGA",
+   "SDN"
+  ],
   "pageviews": 130014,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "CZE",
@@ -1932,8 +2800,14 @@
   "region": "Europe",
   "subregion": "Central Europe",
   "population": 10669709,
+  "borders": [
+   "AUT",
+   "DEU",
+   "POL",
+   "SVK"
+  ],
   "pageviews": 494093,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "TUN",
@@ -1943,8 +2817,12 @@
   "region": "Africa",
   "subregion": "Northern Africa",
   "population": 11694719,
+  "borders": [
+   "DZA",
+   "LBY"
+  ],
   "pageviews": 199888,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "TUR",
@@ -1954,6 +2832,16 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 83429615,
+  "borders": [
+   "ARM",
+   "AZE",
+   "BGR",
+   "GEO",
+   "GRC",
+   "IRN",
+   "IRQ",
+   "SYR"
+  ],
   "pageviews": 565794,
   "difficulty": "easy"
  },
@@ -1965,8 +2853,14 @@
   "region": "Asia",
   "subregion": "Central Asia",
   "population": 5942089,
+  "borders": [
+   "AFG",
+   "IRN",
+   "KAZ",
+   "UZB"
+  ],
   "pageviews": 262837,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "TUV",
@@ -1976,8 +2870,9 @@
   "region": "Oceania",
   "subregion": "Polynesia",
   "population": 11646,
+  "borders": [],
   "pageviews": 137477,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "UGA",
@@ -1987,6 +2882,13 @@
   "region": "Africa",
   "subregion": "Eastern Africa",
   "population": 44269594,
+  "borders": [
+   "COD",
+   "KEN",
+   "RWA",
+   "SSD",
+   "TZA"
+  ],
   "pageviews": 245609,
   "difficulty": "medium"
  },
@@ -1998,6 +2900,15 @@
   "region": "Europe",
   "subregion": "Eastern Europe",
   "population": 44385155,
+  "borders": [
+   "BLR",
+   "HUN",
+   "MDA",
+   "POL",
+   "ROU",
+   "RUS",
+   "SVK"
+  ],
   "pageviews": 706229,
   "difficulty": "easy"
  },
@@ -2009,8 +2920,17 @@
   "region": "Europe",
   "subregion": "Central Europe",
   "population": 9769949,
+  "borders": [
+   "AUT",
+   "HRV",
+   "ROU",
+   "SRB",
+   "SVK",
+   "SVN",
+   "UKR"
+  ],
   "pageviews": 535925,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "URY",
@@ -2020,8 +2940,12 @@
   "region": "Americas",
   "subregion": "South America",
   "population": 3461734,
+  "borders": [
+   "ARG",
+   "BRA"
+  ],
   "pageviews": 300298,
-  "difficulty": "medium"
+  "difficulty": "hard"
  },
  {
   "id": "UZB",
@@ -2031,6 +2955,13 @@
   "region": "Asia",
   "subregion": "Central Asia",
   "population": 33580650,
+  "borders": [
+   "AFG",
+   "KAZ",
+   "KGZ",
+   "TJK",
+   "TKM"
+  ],
   "pageviews": 431803,
   "difficulty": "easy"
  },
@@ -2042,8 +2973,9 @@
   "region": "Oceania",
   "subregion": "Melanesia",
   "population": 299882,
+  "borders": [],
   "pageviews": 121987,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "VAT",
@@ -2053,8 +2985,11 @@
   "region": "Europe",
   "subregion": "Southern Europe",
   "population": 825,
+  "borders": [
+   "ITA"
+  ],
   "pageviews": 238633,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "VEN",
@@ -2064,6 +2999,11 @@
   "region": "Americas",
   "subregion": "South America",
   "population": 28515829,
+  "borders": [
+   "BRA",
+   "COL",
+   "GUY"
+  ],
   "pageviews": 940423,
   "difficulty": "easy"
  },
@@ -2075,8 +3015,12 @@
   "region": "Asia",
   "subregion": "Western Asia",
   "population": 9770529,
+  "borders": [
+   "OMN",
+   "SAU"
+  ],
   "pageviews": 526397,
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": "USA",
@@ -2086,6 +3030,10 @@
   "region": "Americas",
   "subregion": "North America",
   "population": 328239523,
+  "borders": [
+   "CAN",
+   "MEX"
+  ],
   "pageviews": 1485017,
   "difficulty": "easy"
  },
@@ -2097,6 +3045,9 @@
   "region": "Europe",
   "subregion": "Northern Europe",
   "population": 66834405,
+  "borders": [
+   "IRL"
+  ],
   "pageviews": 710124,
   "difficulty": "easy"
  },
@@ -2108,6 +3059,11 @@
   "region": "Asia",
   "subregion": "South-Eastern Asia",
   "population": 96462106,
+  "borders": [
+   "CHN",
+   "KHM",
+   "LAO"
+  ],
   "pageviews": 419716,
   "difficulty": "easy"
  },
@@ -2119,8 +3075,16 @@
   "region": "Africa",
   "subregion": "Middle Africa",
   "population": 4745185,
+  "borders": [
+   "CMR",
+   "COD",
+   "COG",
+   "SDN",
+   "SSD",
+   "TCD"
+  ],
   "pageviews": 129281,
-  "difficulty": "hard"
+  "difficulty": "expert"
  },
  {
   "id": "CYP",
@@ -2130,7 +3094,8 @@
   "region": "Europe",
   "subregion": "Southern Europe",
   "population": 1198575,
+  "borders": [],
   "pageviews": 605167,
-  "difficulty": "easy"
+  "difficulty": "medium"
  }
 ]

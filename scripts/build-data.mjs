@@ -1,8 +1,9 @@
 // Builds the quiz data in public/data and public/flags from public sources.
 //
 //   node scripts/build-data.mjs            fetch everything, incl. Wikipedia pageviews
-//   node scripts/build-data.mjs --offline  skip Wikimedia (difficulty from population only,
-//                                          flags in public/flags are left as they are)
+//   node scripts/build-data.mjs --offline  skip Wikimedia: pageviews are reused from the
+//                                          current public/data (else population only),
+//                                          flags in public/flags are left as they are
 //
 // Downloads are cached in .cache/ so repeated runs are fast.
 
@@ -60,14 +61,24 @@ function percentiles(values) {
   return values.map((v) => (v == null || sorted.length < 2 ? 0 : sorted.indexOf(v) / (sorted.length - 1)));
 }
 
-// Splits items into thirds by score: the best known third is easy.
-function assignDifficulty(items, overrides = {}) {
+const DIFFICULTIES = ['easy', 'medium', 'hard', 'expert'];
+// Share of items (best known first) that end at or before each level. Countries get a
+// small easy level so a run starts with the countries everybody knows.
+const DEFAULT_SPLIT = [0.25, 0.5, 0.75];
+
+// Splits items into four levels by score: the best known are easy, the least known expert.
+function assignDifficulty(items, overrides = {}, split = DEFAULT_SPLIT) {
   const ranked = [...items].sort((a, b) => b.score - a.score);
   ranked.forEach((item, i) => {
-    const third = Math.floor((i * 3) / ranked.length);
-    item.difficulty = overrides[item.id] ?? ['easy', 'medium', 'hard'][third];
+    const level = split.filter((share) => i >= Math.round(share * ranked.length)).length;
+    item.difficulty = overrides[item.id] ?? DIFFICULTIES[level];
   });
 }
+
+// Small island states far away (Caribbean, Pacific, ...) are hard to place on a map and
+// their flags look alike, so they move towards the end of a run, whatever their pageviews.
+const SMALL_ISLAND_POPULATION = 2e6;
+const SMALL_ISLAND_PENALTY = 0.3;
 
 // --- Wikimedia (popularity) ---------------------------------------------
 
@@ -100,8 +111,8 @@ async function pageviews(title) {
   return items.reduce((sum, item) => sum + item.views, 0);
 }
 
-async function popularity(qids) {
-  if (OFFLINE) return null;
+async function popularity(qids, previous) {
+  if (OFFLINE) return previous;
   const titles = await dewikiTitles(qids);
   const views = {};
   for (const qid of qids) {
@@ -242,6 +253,20 @@ function mainBounds(feature, pathGen) {
   return pathGen.bounds(best.poly).flat().map(round);
 }
 
+// Offline builds keep the pageviews of the last online build (matched by id).
+async function previousPageviews(items) {
+  if (!OFFLINE) return null;
+  try {
+    const countries = JSON.parse(await fs.readFile(path.join(OUT, 'countries.json'), 'utf8'));
+    const { states } = JSON.parse(await fs.readFile(path.join(OUT, 'germany.json'), 'utf8'));
+    const byId = new Map([...countries, ...states].map((x) => [x.id, x.pageviews]));
+    const views = Object.fromEntries(items.filter((x) => byId.get(x.id) != null).map((x) => [x.wikidata, byId.get(x.id)]));
+    return Object.keys(views).length ? views : null;
+  } catch {
+    return null;
+  }
+}
+
 // --- Main ----------------------------------------------------------------
 
 async function main() {
@@ -277,10 +302,15 @@ async function main() {
       region: c.region,
       subregion: c.subregion,
       population: p.POP_EST || null,
+      borders: c.borders ?? [],
       wikidata: p.WIKIDATAID,
       feature,
     });
   }
+
+  // Neighbours: only countries that are part of the quiz.
+  const quizCodes = new Set(quiz.map((c) => c.id));
+  for (const c of quiz) c.borders = c.borders.filter((b) => quizCodes.has(b)).sort();
 
   // World map
   const width = 2000;
@@ -311,21 +341,41 @@ async function main() {
     return { id: p.iso_3166_2, name: p.name, capital: capital.NAME_DE, capitalPopulation: capital.POP_MAX, wikidata: p.wikidataid, path: dePath(f) };
   });
 
+  // Cities (all German places in Natural Earth) with their position on the Germany map.
+  const stateByName = new Map(bundeslaender.map((s) => [s.name, s]));
+  const cities = places.features
+    .map((f) => f.properties)
+    .filter((p) => p.ADM0_A3 === 'DEU')
+    .map((p) => {
+      const state = stateByName.get(p.ADM1NAME);
+      if (!state) throw new Error(`No Bundesland ${p.ADM1NAME} for ${p.NAME}`);
+      const [x, y] = deProjection([p.LONGITUDE, p.LATITUDE]).map(round);
+      // Bigger cities are better known, and so are the Landeshauptstädte.
+      const capital = /capital/.test(p.FEATURECLA);
+      return { id: `C-${normalize(p.NAME_DE || p.NAME)}`, name: p.NAME_DE || p.NAME, state: state.id, x, y, population: p.POP_MIN, score: Math.log10(p.POP_MIN) + (capital ? 0.3 : 0) };
+    });
+  assignDifficulty(cities, overrides.cities);
+
   // Difficulty
-  const views = await popularity([...quiz, ...bundeslaender].map((x) => x.wikidata));
+  const views = await popularity([...quiz, ...bundeslaender].map((x) => x.wikidata), await previousPageviews([...quiz, ...bundeslaender]));
   const method = views ? 'pageviews' : 'population';
   const cPop = percentiles(quiz.map((c) => (c.population ? Math.log(c.population) : null)));
   const cViews = views ? percentiles(quiz.map((c) => views[c.wikidata] ?? null)) : null;
   quiz.forEach((c, i) => {
     c.pageviews = views?.[c.wikidata] ?? null;
-    c.score = cViews ? 0.7 * cViews[i] + 0.3 * cPop[i] : cPop[i];
+    c.score = cViews ? 0.6 * cViews[i] + 0.4 * cPop[i] : cPop[i];
+    const smallIsland = !c.borders.length && c.region !== 'Europe' && (c.population ?? 0) < SMALL_ISLAND_POPULATION;
+    if (smallIsland) c.score -= SMALL_ISLAND_PENALTY;
   });
-  assignDifficulty(quiz, overrides.countries);
+  assignDifficulty(quiz, overrides.countries, [0.21, 0.44, 0.7]);
 
-  const sViews = views ? percentiles(bundeslaender.map((s) => views[s.wikidata] ?? null)) : percentiles(bundeslaender.map((s) => s.capitalPopulation));
+  // Pageviews alone rank the Bundesländer oddly (Sachsen-Anhalt before Sachsen), so the size
+  // of the capital counts as much.
+  const sCapital = percentiles(bundeslaender.map((s) => s.capitalPopulation));
+  const sViews = views ? percentiles(bundeslaender.map((s) => views[s.wikidata] ?? null)) : sCapital;
   bundeslaender.forEach((s, i) => {
     s.pageviews = views?.[s.wikidata] ?? null;
-    s.score = sViews[i];
+    s.score = 0.5 * sViews[i] + 0.5 * sCapital[i];
   });
   assignDifficulty(bundeslaender, overrides.bundeslaender);
 
@@ -338,12 +388,18 @@ async function main() {
   const pick = ({ feature, wikidata, score, ...rest }) => rest;
   await write('countries.json', quiz.map(pick).sort((a, b) => a.name.localeCompare(b.name, 'de')));
   await write('world.json', worldData);
-  await write('germany.json', { width: 800, height: 1050, states: bundeslaender.map(({ wikidata, score, capitalPopulation, ...rest }) => rest) });
+  await write('germany.json', {
+    width: 800,
+    height: 1050,
+    states: bundeslaender.map(({ wikidata, score, capitalPopulation, ...rest }) => rest),
+    cities: cities.map(({ score, ...rest }) => rest).sort((a, b) => b.population - a.population),
+  });
   await write('meta.json', { generatedAt: new Date().toISOString(), difficultyMethod: method });
 
-  const count = (list) => Object.fromEntries(['easy', 'medium', 'hard'].map((d) => [d, list.filter((x) => x.difficulty === d).length]));
+  const count = (list) => Object.fromEntries(DIFFICULTIES.map((d) => [d, list.filter((x) => x.difficulty === d).length]));
   console.log(`countries: ${quiz.length}`, count(quiz));
   console.log(`bundeslaender: ${bundeslaender.length}`, count(bundeslaender));
+  console.log(`cities: ${cities.length}`, count(cities));
   console.log(`difficulty method: ${method}`);
 }
 

@@ -14,12 +14,13 @@
 <body>
   <main id="app">
     <section id="screen-home" class="screen">
-      <header class="hero">
+      <header class="hero home-hero">
         <button type="button" class="icon-button sound-toggle home-sound"></button>
+        <div class="globe" aria-hidden="true">🌍</div>
         <h1>Geo-Quiz</h1>
-        <p>Wähle einen Spielmodus. Du hast 3 Leben.</p>
+        <p>3 Leben, steigende Schwierigkeit. Serien bringen Multiplikatoren und Extra-Leben.</p>
       </header>
-      <ul id="mode-list" class="mode-list"></ul>
+      <div id="modes" class="modes"></div>
       <nav class="footer-links">
         <button type="button" class="link" data-nav="highscores">Bestenliste</button>
         <button type="button" class="link" data-nav="about">Über &amp; Quellen</button>
@@ -29,13 +30,20 @@
     <section id="screen-game" class="screen" hidden>
       <div class="status">
         <button type="button" class="icon-button" id="quit" aria-label="Spiel beenden">✕</button>
-        <div class="lives" id="lives" aria-label="Leben"></div>
+        <div class="status-mid">
+          <div class="game-title" id="game-title"></div>
+          <div class="lives" id="lives" aria-label="Leben"></div>
+        </div>
         <div class="status-end">
-          <div class="score" id="score">0 Punkte</div>
+          <div class="score-wrap" id="score-wrap"><div class="score" id="score" aria-label="Punkte">0</div></div>
           <button type="button" class="icon-button sound-toggle"></button>
         </div>
       </div>
-      <div class="level" id="level"></div>
+      <div class="level-row">
+        <div class="level" id="level"></div>
+        <div class="streak" id="streak" hidden></div>
+      </div>
+      <div class="toasts" id="toasts" aria-live="polite"></div>
       <div class="timer" id="timer" role="timer" aria-label="Verbleibende Zeit">
         <div class="timer-track"><div class="timer-bar" id="timer-bar"></div></div>
         <span class="timer-text" id="timer-text"></span>
@@ -47,9 +55,10 @@
     <section id="screen-over" class="screen" hidden>
       <header class="hero">
         <h1 id="over-title">Spiel vorbei</h1>
-        <p class="big-score"><span id="final-score">0</span> <span id="final-unit">Punkte</span></p>
         <p id="over-mode" class="muted"></p>
+        <p class="big-score"><span id="final-score">0</span> <span class="unit">Punkte</span></p>
       </header>
+      <div class="stats" id="over-stats"></div>
       <form id="save-form" class="save-form" hidden>
         <label for="player-name">Neuer Eintrag in der Bestenliste! Dein Name:</label>
         <div class="row">
@@ -57,6 +66,10 @@
           <button type="submit" class="primary">Speichern</button>
         </div>
       </form>
+      <section class="review" id="review" hidden>
+        <h2>Zum Merken</h2>
+        <ul></ul>
+      </section>
       <ol id="over-list" class="score-list"></ol>
       <div class="actions">
         <button type="button" class="primary" id="again">Nochmal spielen</button>
@@ -85,10 +98,14 @@
           <li><strong>Flaggen:</strong> SVG-Dateien von <a href="https://commons.wikimedia.org/wiki/Category:SVG_flags_by_country">Wikimedia Commons</a> im offiziellen Seitenverhältnis, ausgewählt über die Flaggen-Angabe (P41) in <a href="https://www.wikidata.org/">Wikidata</a>. Die meisten sind gemeinfrei; Urheber und Lizenz jeder Datei:
             <details id="flag-credits"><summary>Alle Flaggen anzeigen</summary><ul class="flag-credits"></ul></details>
           </li>
-          <li><strong>Karten, Einwohnerzahlen, deutsche Städtenamen, Bundesländer:</strong> <a href="https://www.naturalearthdata.com/">Natural Earth</a>, gemeinfrei.</li>
+          <li><strong>Karten, Einwohnerzahlen (Einwohner-Duell), deutsche Städte und Städtenamen, Bundesländer, Landeshauptstädte:</strong> <a href="https://www.naturalearthdata.com/">Natural Earth</a>, gemeinfrei.</li>
           <li><strong>Bekanntheit (Schwierigkeitsgrad):</strong> Seitenaufrufe der deutschsprachigen Wikipedia über die <a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/">Wikimedia Pageviews API</a> und <a href="https://www.wikidata.org/">Wikidata</a> (CC0).</li>
+          <li><strong>Nachbarländer:</strong> Landgrenzen aus <a href="https://github.com/mledoze/countries">mledoze/countries</a> (ODbL 1.0).</li>
           <li><strong>Soundeffekte:</strong> eigens für diese App im Browser mit der <a href="https://developer.mozilla.org/de/docs/Web/API/Web_Audio_API">Web Audio API</a> synthetisiert, keine Audiodateien oder fremden Aufnahmen.</li>
         </ul>
+        <h3>Punkte</h3>
+        <p>Jede richtige Antwort bringt je nach Stufe 10 (Leicht), 15 (Mittel), 20 (Schwer) oder 30 Punkte (Sehr schwer), dazu bis zu 5 Punkte für schnelles Antworten. Ab 5 richtigen Antworten in Folge steigt der Multiplikator um 0,5 bis höchstens ×3. Alle 10 richtigen in Folge gibt es ein Leben zurück. In der Blitzrunde kostet eine falsche Antwort 3 Sekunden.</p>
+        <p>Die Schwierigkeit richtet sich danach, wie bekannt ein Land ist (Wikipedia-Seitenaufrufe und Einwohnerzahl). Kleine Inselstaaten außerhalb Europas kommen erst auf der Stufe „Sehr schwer“.</p>
         <p id="data-meta" class="muted"></p>
       </div>
     </section>
