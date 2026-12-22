@@ -1,580 +1,354 @@
 import { play, isMuted, setMuted } from './sound.js';
+import { confetti } from './confetti.js';
+import { $, el, flagImg, load, pickRandom, storage } from './util.js';
+import { pickerMap } from './maps.js';
+import { GROUPS, KINDS, MODES, loadContext } from './questions.js';
 
 const LIVES = 3;
-const DIFFICULTIES = ['easy', 'medium', 'hard'];
-const DIFFICULTY_LABEL = { easy: 'Leicht', medium: 'Mittel', hard: 'Schwer' };
+const LEVELS = ['easy', 'medium', 'hard', 'expert'];
+const LEVEL_LABEL = { easy: 'Leicht', medium: 'Mittel', hard: 'Schwer', expert: 'Sehr schwer' };
+const LEVEL_POINTS = { easy: 10, medium: 15, hard: 20, expert: 30 };
 const QUESTION_SECONDS = 10;
-// How many questions a run stays on a level before moving up, per data set.
-const LEVEL_STEPS = { countries: [10, 25], states: [6, 11] };
-const SVG_NS = 'http://www.w3.org/2000/svg';
-
-const MODES = [
-  { id: 'flag-to-country', icon: '🏳️', title: 'Flagge → Land', hint: 'Welches Land hat diese Flagge?', data: 'countries', prompt: 'flag', answer: 'name' },
-  { id: 'country-to-flag', icon: '🌍', title: 'Land → Flagge', hint: 'Welche Flagge gehört zum Land?', data: 'countries', prompt: 'name', answer: 'flag' },
-  { id: 'country-to-capital', icon: '🏛️', title: 'Land → Hauptstadt', hint: 'Wie heißt die Hauptstadt?', data: 'countries', prompt: 'name', answer: 'capital' },
-  { id: 'map-to-country', icon: '🗺️', title: 'Karte → Land', hint: 'Welches Land ist markiert?', data: 'countries', prompt: 'world-map', answer: 'name' },
-  // Searching on a world map takes longer than picking one of four buttons.
-  { id: 'country-to-map', icon: '📍', title: 'Land → Karte', hint: 'Tippe das Land auf der Weltkarte an.', data: 'countries', prompt: 'flag-name', answer: 'map', seconds: 20 },
-  { id: 'state-to-capital', icon: '🏰', title: 'Bundesland → Hauptstadt', hint: 'Wie heißt die Landeshauptstadt?', data: 'states', prompt: 'name', answer: 'capital' },
-  { id: 'germany-map-to-state', icon: '🇩🇪', title: 'Deutschlandkarte → Bundesland', hint: 'Welches Bundesland ist markiert?', data: 'states', prompt: 'germany-map', answer: 'name' },
-];
-
-const $ = (id) => document.getElementById(id);
-function el(tag, props = {}, ...children) {
-  const node = Object.assign(document.createElement(tag), props);
-  for (const child of children) if (child != null) node.append(child);
-  return node;
-}
-
-const shuffle = (list) => {
-  const a = [...list];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-};
-const pickRandom = (list) => list[Math.floor(Math.random() * list.length)];
-
-const storage = {
-  get(key) {
-    try { return localStorage.getItem(key); } catch { return null; }
-  },
-  set(key, value) {
-    try { localStorage.setItem(key, value); } catch { /* private mode */ }
-  },
-};
-
-// --- Data ----------------------------------------------------------------
-
-const cache = {};
-async function load(name) {
-  cache[name] ??= fetch(`data/${name}.json`).then((r) => {
-    if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
-    return r.json();
-  });
-  return cache[name];
-}
-
-async function itemsFor(mode) {
-  if (mode.data === 'states') return (await load('germany')).states;
-  return load('countries');
-}
-
-// --- Rendering of prompts and answers -------------------------------------
-
-function flagImg(item, alt = '') {
-  return el('img', { className: 'flag', src: `flags/${item.iso2}.svg`, alt, draggable: false });
-}
-
-let worldSvg = null;
-async function worldMap(item) {
-  const world = await load('world');
-  if (!worldSvg) {
-    worldSvg = document.createElementNS(SVG_NS, 'svg');
-    worldSvg.classList.add('map');
-    worldSvg.setAttribute('role', 'img');
-    worldSvg.setAttribute('aria-label', 'Weltkarte mit markiertem Land');
-    const paths = world.background.map((d) => `<path d="${d}"/>`);
-    for (const [id, c] of Object.entries(world.countries)) paths.push(`<path data-id="${id}" d="${c.path}"/>`);
-    worldSvg.innerHTML = paths.join('') + '<circle class="marker" r="0"/>';
-  }
-  worldSvg.querySelector('.target')?.classList.remove('target');
-  const target = worldSvg.querySelector(`[data-id="${item.id}"]`);
-  target.classList.add('target');
-  target.parentNode.appendChild(target); // draw on top of neighbours
-  worldSvg.appendChild(worldSvg.querySelector('.marker'));
-
-  // Zoom to the country with enough surroundings to recognise the region.
-  const [x0, y0, x1, y1] = world.countries[item.id].bounds;
-  const size = Math.max(x1 - x0, (y1 - y0) * 4 / 3) * 2.2;
-  const w = Math.min(world.width, Math.max(size, 260));
-  const h = w * 3 / 4;
-  const cx = (x0 + x1) / 2;
-  const cy = (y0 + y1) / 2;
-  const vx = Math.min(Math.max(cx - w / 2, 0), world.width - w);
-  const vy = Math.min(Math.max(cy - h / 2, 0), Math.max(world.height - h, 0));
-  worldSvg.setAttribute('viewBox', `${vx} ${vy} ${w} ${h}`);
-
-  // Tiny countries get a circle so they are visible at all.
-  const marker = worldSvg.querySelector('.marker');
-  const tiny = Math.max(x1 - x0, y1 - y0) < w / 40;
-  marker.setAttribute('cx', cx);
-  marker.setAttribute('cy', cy);
-  marker.setAttribute('r', tiny ? w / 25 : 0);
-  return worldSvg;
-}
-
-let germanySvg = null;
-async function germanyMap(item) {
-  const germany = await load('germany');
-  if (!germanySvg) {
-    germanySvg = document.createElementNS(SVG_NS, 'svg');
-    germanySvg.classList.add('map', 'germany');
-    germanySvg.setAttribute('viewBox', `0 0 ${germany.width} ${germany.height}`);
-    germanySvg.setAttribute('role', 'img');
-    germanySvg.setAttribute('aria-label', 'Deutschlandkarte mit markiertem Bundesland');
-    germanySvg.innerHTML = germany.states.map((s) => `<path data-id="${s.id}" d="${s.path}"/>`).join('');
-  }
-  germanySvg.querySelector('.target')?.classList.remove('target');
-  germanySvg.querySelector(`[data-id="${item.id}"]`).classList.add('target');
-  return germanySvg;
-}
-
-async function renderPrompt(mode, item) {
-  const box = $('question');
-  const label = el('div', { className: 'prompt-label', textContent: mode.hint });
-  let content;
-  if (mode.prompt === 'flag') content = flagImg(item, 'Flagge');
-  else if (mode.prompt === 'world-map') content = await worldMap(item);
-  else if (mode.prompt === 'germany-map') content = await germanyMap(item);
-  else if (mode.prompt === 'flag-name') content = el('div', { className: 'prompt-flag-name' }, flagImg(item, 'Flagge'), el('div', { className: 'prompt-text', textContent: item.name }));
-  else content = el('div', { className: 'prompt-text', textContent: item.name });
-  box.replaceChildren(label, content);
-}
-
-function answerContent(mode, item) {
-  if (mode.answer === 'flag') return flagImg(item, `Flagge`);
-  return item[mode.answer];
-}
-
-// --- Interactive world map ("Land → Karte") ----------------------------------
-// One finger pans, two fingers (or the mouse wheel) zoom, a tap answers.
-
-const TAP_SLOP_PX = 10; // finger movement that still counts as a tap
-const TINY_TAP_RADIUS_PX = 11; // tap circle drawn around countries too small to hit
-const COAST_TOLERANCE_PX = 12; // a tap just off the coast still picks the nearest country
-const MIN_VIEW_WIDTH = 12; // map units, i.e. roughly 160x zoom
-const TINY_CIRCLES_MAX_VIEW = 600; // tap circles only appear once zoomed in, else they pile up
-
-let pickMap = null;
-async function pickerMap() {
-  if (pickMap) return pickMap;
-  const world = await load('world');
-  const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.classList.add('map', 'pick');
-  svg.setAttribute('role', 'application');
-  svg.setAttribute('aria-label', 'Weltkarte: wischen zum Verschieben, mit zwei Fingern zoomen, Land antippen');
-  const countries = Object.entries(world.countries);
-  const tiny = countries.filter(([, c]) => Math.max(c.bounds[2] - c.bounds[0], c.bounds[3] - c.bounds[1]) < 10);
-  svg.innerHTML =
-    world.background.map((d) => `<path class="bg" d="${d}"/>`).join('') +
-    countries.map(([id, c]) => `<path data-id="${id}" d="${c.path}"/>`).join('') +
-    tiny.map(([id, c]) => `<circle class="tiny" data-id="${id}" cx="${(c.bounds[0] + c.bounds[2]) / 2}" cy="${(c.bounds[1] + c.bounds[3]) / 2}" r="0"/>`).join('');
-  const circles = [...svg.querySelectorAll('circle.tiny')].map((node) => {
-    const [x0, y0, x1, y1] = world.countries[node.dataset.id].bounds;
-    return { node, size: Math.max(x1 - x0, y1 - y0) };
-  });
-
-  const zoomButtons = el(
-    'div',
-    { className: 'zoom-buttons' },
-    el('button', { type: 'button', className: 'icon-button', textContent: '+', ariaLabel: 'Hineinzoomen', onclick: () => zoomBy(1 / 2) }),
-    el('button', { type: 'button', className: 'icon-button', textContent: '−', ariaLabel: 'Herauszoomen', onclick: () => zoomBy(2) }),
-    el('button', { type: 'button', className: 'icon-button', textContent: '⤢', ariaLabel: 'Ganze Welt zeigen', onclick: () => animateTo(fullView()) }),
-  );
-  // A tap only selects; OK (or the timer running out) checks the selection,
-  // so a slip of the finger doesn't cost a life.
-  const confirmButton = el('button', { type: 'button', className: 'primary confirm', textContent: 'OK', disabled: true, onclick: () => confirmSelection() });
-  const hint = el('div', { className: 'pick-hint', textContent: 'Land antippen, dann mit OK bestätigen' });
-  const node = el('div', { className: 'pick-wrap' }, el('div', { className: 'pick-map' }, svg, zoomButtons), el('div', { className: 'pick-actions' }, hint, confirmButton));
-  let selected = null;
-  function select(id) {
-    for (const n of svg.querySelectorAll('.selected')) n.classList.remove('selected');
-    selected = id;
-    if (id) {
-      for (const n of svg.querySelectorAll(`[data-id="${id}"]`)) {
-        n.classList.add('selected');
-        n.parentNode.appendChild(n);
-      }
-      for (const c of svg.querySelectorAll('circle.tiny')) svg.appendChild(c);
-    }
-    confirmButton.disabled = !id;
-  }
-  function confirmSelection() {
-    if (!game || game.locked || !selected) return;
-    confirmButton.disabled = true;
-    answer(game.items.find((it) => it.id === selected) ?? { id: selected }, null);
-  }
-
-  // The view is the visible map rectangle; its aspect ratio always matches the element.
-  let view = { x: 0, y: 0, w: world.width };
-  const aspect = () => (svg.clientHeight || 1) / (svg.clientWidth || 1);
-  const scale = () => (svg.clientWidth || 1) / view.w; // screen px per map unit
-
-  function fullView() {
-    const w = Math.max(world.width, world.height / aspect());
-    return { x: (world.width - w) / 2, y: (world.height - w * aspect()) / 2, w };
-  }
-  function clamp(v) {
-    const full = fullView();
-    const w = Math.min(Math.max(v.w, MIN_VIEW_WIDTH), full.w);
-    const h = w * aspect();
-    // Keep the view's centre over the map.
-    const cx = Math.min(Math.max(v.x + w / 2, Math.min(w / 2, world.width / 2)), Math.max(world.width - w / 2, world.width / 2));
-    const cy = Math.min(Math.max(v.y + h / 2, Math.min(h / 2, world.height / 2)), Math.max(world.height - h / 2, world.height / 2));
-    return { x: cx - w / 2, y: cy - h / 2, w };
-  }
-
-  let frame = 0;
-  function render() {
-    frame = 0;
-    svg.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.w * aspect()}`);
-    const s = scale();
-    const zoomedIn = view.w <= TINY_CIRCLES_MAX_VIEW;
-    for (const c of circles) {
-      // Once a country is big enough to hit on its own, its helper circle goes away.
-      const show = zoomedIn && c.size * s < TINY_TAP_RADIUS_PX * 2;
-      c.node.setAttribute('r', show ? TINY_TAP_RADIUS_PX / s : 0);
-    }
-  }
-  function setView(v) {
-    view = clamp(v);
-    frame ||= requestAnimationFrame(render);
-  }
-
-  function toMap(clientX, clientY) {
-    const r = svg.getBoundingClientRect();
-    return { x: view.x + (clientX - r.left) / scale(), y: view.y + (clientY - r.top) / scale() };
-  }
-  // Zooms by factor (<1 = in) keeping the map point under (clientX, clientY) in place.
-  function zoomAt(factor, clientX, clientY, base = view) {
-    const r = svg.getBoundingClientRect();
-    const s = (svg.clientWidth || 1) / base.w;
-    const px = base.x + (clientX - r.left) / s;
-    const py = base.y + (clientY - r.top) / s;
-    const w = Math.min(Math.max(base.w * factor, MIN_VIEW_WIDTH), fullView().w);
-    const k = w / base.w;
-    return { x: px - (px - base.x) * k, y: py - (py - base.y) * k, w };
-  }
-  function zoomBy(factor) {
-    const r = svg.getBoundingClientRect();
-    animateTo(clamp(zoomAt(factor, r.left + r.width / 2, r.top + r.height / 2)));
-  }
-
-  let animation = 0;
-  function animateTo(target, ms = 350) {
-    cancelAnimationFrame(animation);
-    const from = view;
-    const start = performance.now();
-    const step = (now) => {
-      const t = Math.min(1, (now - start) / ms);
-      const e = 1 - (1 - t) ** 3;
-      // Interpolate the zoom geometrically so it feels even.
-      const w = from.w * (target.w / from.w) ** e;
-      const fcx = from.x + from.w / 2, fcy = from.y + (from.w * aspect()) / 2;
-      const tcx = target.x + target.w / 2, tcy = target.y + (target.w * aspect()) / 2;
-      const cx = fcx + (tcx - fcx) * e, cy = fcy + (tcy - fcy) * e;
-      view = { x: cx - w / 2, y: cy - (w * aspect()) / 2, w };
-      render();
-      if (t < 1) animation = requestAnimationFrame(step);
-    };
-    animation = requestAnimationFrame(step);
-  }
-
-  // Which country is at this screen point? Small misses next to a coast count
-  // for the closest country, so fingers don't have to be pixel-perfect.
-  function countryAt(clientX, clientY) {
-    const hit = (x, y) => {
-      const target = document.elementFromPoint(x, y);
-      return target && svg.contains(target) ? target.dataset.id : undefined;
-    };
-    const direct = hit(clientX, clientY);
-    if (direct) return direct;
-    for (const radius of [COAST_TOLERANCE_PX / 2, COAST_TOLERANCE_PX]) {
-      for (let i = 0; i < 8; i++) {
-        const a = (i / 8) * Math.PI * 2;
-        const id = hit(clientX + Math.cos(a) * radius, clientY + Math.sin(a) * radius);
-        if (id) return id;
-      }
-    }
-    return undefined;
-  }
-
-  // --- Gestures ---
-  const pointers = new Map();
-  let gesture = null;
-  function startGesture() {
-    const pts = [...pointers.values()];
-    if (pts.length === 1) {
-      gesture = { type: 'pan', start: pts[0], base: view, tap: gesture?.type !== 'pinch' && !gesture?.moved };
-    } else if (pts.length >= 2) {
-      const [a, b] = pts;
-      gesture = { type: 'pinch', dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, base: view };
-    }
-  }
-  svg.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    cancelAnimationFrame(animation);
-    svg.setPointerCapture(e.pointerId);
-    const first = pointers.size === 0;
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (first) gesture = null;
-    startGesture();
-  });
-  svg.addEventListener('pointermove', (e) => {
-    if (!pointers.has(e.pointerId) || !gesture) return;
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    const pts = [...pointers.values()];
-    if (gesture.type === 'pan') {
-      const dx = pts[0].x - gesture.start.x;
-      const dy = pts[0].y - gesture.start.y;
-      if (Math.hypot(dx, dy) > TAP_SLOP_PX) gesture.tap = false;
-      if (gesture.tap) return;
-      const s = (svg.clientWidth || 1) / gesture.base.w;
-      setView({ x: gesture.base.x - dx / s, y: gesture.base.y - dy / s, w: gesture.base.w });
-    } else if (pts.length >= 2) {
-      const [a, b] = pts;
-      const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
-      const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-      // Zoom around the starting midpoint, then follow the fingers' movement.
-      const zoomed = zoomAt(gesture.dist / dist, gesture.mid.x, gesture.mid.y, gesture.base);
-      const s = (svg.clientWidth || 1) / zoomed.w;
-      setView({ x: zoomed.x - (mid.x - gesture.mid.x) / s, y: zoomed.y - (mid.y - gesture.mid.y) / s, w: zoomed.w });
-    }
-  });
-  const release = (e) => {
-    if (!pointers.has(e.pointerId)) return;
-    const wasTap = e.type === 'pointerup' && pointers.size === 1 && gesture?.type === 'pan' && gesture.tap;
-    pointers.delete(e.pointerId);
-    if (wasTap) onTap(e.clientX, e.clientY);
-    if (pointers.size) {
-      // Lifting one finger of a pinch continues as a pan, never as a tap.
-      gesture = { type: 'pinch' };
-      startGesture();
-    }
-  };
-  svg.addEventListener('pointerup', release);
-  svg.addEventListener('pointercancel', release);
-  svg.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    cancelAnimationFrame(animation);
-    setView(zoomAt(Math.exp(e.deltaY * 0.002), e.clientX, e.clientY));
-  }, { passive: false });
-  // Safari fires its own gesture events for pinches; keep it from zooming the page.
-  svg.addEventListener('gesturestart', (e) => e.preventDefault());
-  new ResizeObserver(() => setView(view)).observe(svg);
-
-  function onTap(clientX, clientY) {
-    if (!game || game.locked || game.mode.answer !== 'map') return;
-    const id = countryAt(clientX, clientY);
-    if (!id) {
-      // Water or an area that isn't part of the quiz: no penalty, just a hint.
-      const p = toMap(clientX, clientY);
-      const ring = document.createElementNS(SVG_NS, 'circle');
-      ring.classList.add('miss');
-      ring.setAttribute('cx', p.x);
-      ring.setAttribute('cy', p.y);
-      ring.setAttribute('r', 14 / scale());
-      svg.appendChild(ring);
-      setTimeout(() => ring.remove(), 400);
-      return;
-    }
-    select(id);
-  }
-
-  pickMap = {
-    node,
-    reset() {
-      cancelAnimationFrame(animation);
-      for (const n of svg.querySelectorAll('.correct, .wrong')) n.classList.remove('correct', 'wrong');
-      select(null);
-      svg.querySelectorAll('circle.miss').forEach((n) => n.remove());
-      pointers.clear();
-      gesture = null;
-      // Layout may not exist yet on the very first question.
-      requestAnimationFrame(() => setView(fullView()));
-      setView(fullView());
-    },
-    // Colours the right (and a wrongly tapped) country and flies to the answer.
-    // What the timer submits when it runs out.
-    get selection() {
-      return selected && (game.items.find((it) => it.id === selected) ?? { id: selected });
-    },
-    reveal(targetId, chosenId) {
-      confirmButton.disabled = true;
-      for (const n of svg.querySelectorAll('.selected')) n.classList.remove('selected');
-      const mark = (id, cls) => {
-        for (const n of svg.querySelectorAll(`[data-id="${id}"]`)) {
-          n.classList.add(cls);
-          n.parentNode.appendChild(n);
-        }
-      };
-      if (chosenId && chosenId !== targetId) mark(chosenId, 'wrong');
-      mark(targetId, 'correct');
-      for (const c of svg.querySelectorAll('circle.tiny')) svg.appendChild(c);
-      if (chosenId === targetId) return;
-      // Frame the right answer, and the wrong tap too so both are visible.
-      const boxes = [targetId, chosenId].filter((id) => world.countries[id]).map((id) => world.countries[id].bounds);
-      const x0 = Math.min(...boxes.map((b) => b[0])), y0 = Math.min(...boxes.map((b) => b[1]));
-      const x1 = Math.max(...boxes.map((b) => b[2])), y1 = Math.max(...boxes.map((b) => b[3]));
-      const w = Math.max((x1 - x0) * 1.6, ((y1 - y0) * 1.6) / aspect(), 120);
-      animateTo(clamp({ x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - (w * aspect()) / 2, w }), 600);
-    },
-  };
-  return pickMap;
-}
+const SPEED_BONUS = 5; // extra points for an instant answer, less the longer it takes
+const STREAK_STEP = 5; // every 5 right answers in a row raise the multiplier by 0.5 ...
+const MAX_MULTIPLIER = 3; // ... up to x3
+const LIFE_STREAK = 10; // every 10 in a row give a life back (or bonus points with full lives)
+const FULL_LIVES_BONUS = 50;
+// After how many answers a run moves up to medium, hard and expert questions.
+const LEVEL_STEPS = [8, 18, 30];
+// Now and then a question from the level below keeps the run varied.
+const EASIER_SHARE = 0.25;
+const BLITZ_SECONDS = 60;
+const BLITZ_PENALTY = 3; // seconds lost per wrong answer
+const BLITZ_LEVEL_STEPS = [5, 12, 20];
+const REVIEW_MAX = 8;
 
 // --- Game ------------------------------------------------------------------
 
+let ctx = null;
 let game = null;
 
-function levelFor(game) {
-  const [toMedium, toHard] = LEVEL_STEPS[game.mode.data];
-  const n = game.answered;
-  return n < toMedium ? 'easy' : n < toHard ? 'medium' : 'hard';
+const levelSteps = (g) => (g.mode.blitz ? BLITZ_LEVEL_STEPS : LEVEL_STEPS);
+const levelIndex = (g) => levelSteps(g).filter((n) => g.answered >= n).length;
+const multiplier = (streak) => Math.min(MAX_MULTIPLIER, 1 + 0.5 * Math.floor(streak / STREAK_STEP));
+
+// One entry per data item; it remembers which of the mode's kinds can ask about it.
+function buildPool(mode) {
+  const entries = new Map();
+  for (const kindId of mode.kinds) {
+    const kind = KINDS[kindId];
+    for (const item of ctx.data[kind.data]) {
+      if (kind.eligible && !kind.eligible(item, ctx)) continue;
+      const key = `${kind.data}:${item.id}`;
+      if (!entries.has(key)) entries.set(key, { key, item, kinds: [] });
+      entries.get(key).kinds.push(kindId);
+    }
+  }
+  return [...entries.values()];
 }
 
-// Picks an unused item, starting at the run's current level.
-function nextItem(game) {
-  const level = levelFor(game);
-  const start = DIFFICULTIES.indexOf(level);
-  const order = [...DIFFICULTIES.slice(start), ...DIFFICULTIES.slice(0, start).reverse()];
+// Picks an unused entry at the run's level (sometimes one below), falling back
+// to the nearest level that still has questions.
+function nextEntry(g) {
+  let level = levelIndex(g);
+  if (level > 0 && Math.random() < EASIER_SHARE) level -= 1;
+  const order = [...LEVELS.slice(level), ...LEVELS.slice(0, level).reverse()];
   for (const difficulty of order) {
-    const pool = game.items.filter((it) => it.difficulty === difficulty && !game.used.has(it.id));
-    if (pool.length) return pickRandom(pool);
+    const open = g.pool.filter((e) => e.item.difficulty === difficulty && !g.used.has(e.key));
+    if (open.length) return pickRandom(open);
   }
   return null;
 }
 
-// Three wrong answers: well-known ones for easy questions, look-alikes from
-// the same region for harder ones.
-function distractors(game, item) {
-  const key = game.mode.answer === 'flag' ? 'iso2' : game.mode.answer;
-  const others = game.items.filter((it) => it.id !== item.id && it[key] !== item[key]);
-  const level = item.difficulty;
-  let preferred;
-  if (level === 'easy') {
-    preferred = others.filter((it) => it.difficulty === 'easy');
-  } else if (game.mode.data === 'countries') {
-    const field = level === 'hard' ? 'subregion' : 'region';
-    preferred = others.filter((it) => it[field] && it[field] === item[field]);
-  } else {
-    preferred = others;
-  }
-  const picked = shuffle(preferred).slice(0, 3);
-  for (const it of shuffle(others)) {
-    if (picked.length >= 3) break;
-    if (!picked.includes(it)) picked.push(it);
-  }
-  return picked;
+// In mixed modes the same kind of question shouldn't come twice in a row.
+function pickKind(g, entry) {
+  const fresh = entry.kinds.filter((k) => k !== g.lastKind);
+  return pickRandom(fresh.length ? fresh : entry.kinds);
 }
 
 async function startGame(mode) {
-  game = { mode, items: await itemsFor(mode), used: new Set(), lives: LIVES, score: 0, answered: 0, startedAt: Date.now(), locked: false, best: null, record: false };
+  ctx ??= await loadContext();
+  game = {
+    mode,
+    pool: buildPool(mode),
+    used: new Set(),
+    lives: LIVES,
+    score: 0,
+    answered: 0,
+    correct: 0,
+    streak: 0,
+    bestStreak: 0,
+    missed: [],
+    startedAt: Date.now(),
+    locked: true,
+    best: null,
+    record: false,
+    level: 0,
+  };
   // The current #1 of this mode; beating it during the run plays the record sound.
   const current = game;
   fetchScores().then((scores) => { current.best = scores[mode.id]?.[0]?.score ?? 0; }).catch(() => {});
+  $('screen-game').classList.toggle('blitz', Boolean(mode.blitz));
+  $('game-title').textContent = `${mode.icon} ${mode.title}`;
   show('game');
   renderStatus();
+  renderStreak();
+  if (mode.blitz) {
+    game.deadline = performance.now() + BLITZ_SECONDS * 1000;
+    startBlitzClock();
+  }
   await nextQuestion();
 }
 
-function celebrate() {
-  const level = $('level');
-  level.dataset.level = 'record';
-  level.textContent = '🏆 Neuer Rekord!';
+function renderStatus() {
+  const lives = $('lives');
+  if (game.mode.blitz) {
+    lives.replaceChildren();
+  } else {
+    lives.replaceChildren(...Array.from({ length: LIVES }, (_, i) => el('span', { className: i < game.lives ? 'heart' : 'heart lost', textContent: i < game.lives ? '❤️' : '🖤' })));
+  }
+  $('score').textContent = game.score.toLocaleString('de-DE');
 }
 
-function renderStatus() {
-  $('lives').textContent = '❤️'.repeat(game.lives) + '🖤'.repeat(LIVES - game.lives);
-  $('score').textContent = game.score === 1 ? '1 Punkt' : `${game.score} Punkte`;
+function renderStreak() {
+  const badge = $('streak');
+  const m = multiplier(game.streak);
+  badge.hidden = game.streak < 2;
+  badge.textContent = `🔥 ${game.streak}${m > 1 ? ` · ×${String(m).replace('.', ',')}` : ''}`;
+  badge.classList.toggle('hot', m > 1);
+}
+
+function renderLevel(item) {
+  const level = $('level');
+  const index = LEVELS.indexOf(item.difficulty);
+  level.dataset.level = item.difficulty;
+  level.replaceChildren(
+    el('span', { textContent: `Frage ${game.answered + 1}` }),
+    el('span', { className: 'level-dots', ariaHidden: 'true' }, ...LEVELS.map((_, i) => el('i', { className: i <= index ? 'on' : '' }))),
+    el('span', { textContent: LEVEL_LABEL[item.difficulty] }),
+  );
+}
+
+function toast(message, kind = '') {
+  const node = el('div', { className: `toast ${kind}`, textContent: message });
+  $('toasts').appendChild(node);
+  setTimeout(() => node.remove(), 1800);
+}
+
+function floatText(message, kind = '') {
+  const node = el('div', { className: `float-points ${kind}`, textContent: message });
+  $('score-wrap').appendChild(node);
+  setTimeout(() => node.remove(), 1100);
+}
+
+// Restarts a CSS animation on a node.
+function animate(node, className) {
+  node.classList.remove(className);
+  void node.offsetWidth;
+  node.classList.add(className);
+}
+
+// Waits (briefly) for flags to load so the question doesn't jump around.
+function imagesReady(nodes, timeout = 500) {
+  const images = nodes.flatMap((n) => (n instanceof Element ? [...(n.tagName === 'IMG' ? [n] : []), ...n.querySelectorAll('img')] : []));
+  const loaded = Promise.all(images.map((img) => (img.complete ? null : img.decode?.().catch(() => {}))));
+  return Promise.race([loaded, new Promise((r) => setTimeout(r, timeout))]);
 }
 
 async function nextQuestion() {
-  const item = nextItem(game);
-  if (!item) return endGame(true);
-  game.used.add(item.id);
-  game.current = item;
-  game.locked = false;
+  const current = game;
+  const entry = nextEntry(current);
+  if (!entry) return endGame(true);
+  current.used.add(entry.key);
+  const kindId = pickKind(current, entry);
+  current.lastKind = kindId;
+  const q = await KINDS[kindId].build(entry.item, ctx);
+  if (game !== current) return;
+  current.q = q;
+  current.item = entry.item;
 
-  const level = $('level');
-  level.dataset.level = item.difficulty;
-  level.textContent = `Frage ${game.answered + 1} · ${DIFFICULTY_LABEL[item.difficulty]}`;
+  const level = levelIndex(current);
+  if (level > current.level) {
+    current.level = level;
+    toast(`Stufe ${level + 1}: ${LEVEL_LABEL[LEVELS[level]]}`, 'level');
+    play('levelup');
+  }
+  renderLevel(entry.item);
 
-  await renderPrompt(game.mode, item);
-  if (game.mode.answer === 'map') {
-    const answers = $('answers');
+  const box = $('question');
+  const answers = $('answers');
+  const prompt = el('div', { className: 'prompt' }, el('div', { className: 'prompt-label', textContent: q.hint }), q.prompt);
+  box.classList.toggle('compact', q.layout === 'map' || Boolean(q.compact));
+
+  if (q.layout === 'map') {
+    const picker = await pickerMap({ onConfirm: (id) => answer(id, null), canTap: () => game && !game.locked && game.q?.layout === 'map' });
+    if (game !== current) return;
+    pickMapRef = picker;
+    box.replaceChildren(prompt);
     answers.className = 'answers map-mode';
-    $('question').classList.add('compact');
-    const picker = await pickerMap();
     picker.reset();
     answers.replaceChildren(picker.node);
-    return startTimer();
-  }
-  const options = shuffle([item, ...distractors(game, item)]);
-  const answers = $('answers');
-  answers.className = game.mode.answer === 'flag' ? 'answers flags' : 'answers';
-  $('question').classList.remove('compact');
-  answers.replaceChildren(
-    ...options.map((opt) => {
-      const button = el('button', { type: 'button' }, answerContent(game.mode, opt));
+  } else {
+    const buttons = q.options.map((opt, i) => {
+      const button = el('button', { type: 'button', className: 'answer' }, opt.content);
       button.dataset.id = opt.id;
-      if (game.mode.answer === 'flag') button.setAttribute('aria-label', `Flagge ${options.indexOf(opt) + 1}`);
-      button.addEventListener('click', () => answer(opt, button));
+      button.style.setProperty('--i', i);
+      if (opt.label) button.setAttribute('aria-label', opt.label);
+      button.addEventListener('click', () => answer(opt.id, button));
       return button;
-    }),
-  );
-  startTimer();
+    });
+    // Shuffle the options so the right one isn't always first.
+    buttons.sort(() => Math.random() - 0.5);
+    await imagesReady([q.prompt, ...buttons]);
+    if (game !== current) return;
+    box.replaceChildren(prompt);
+    answers.className = `answers ${q.layout}`;
+    answers.replaceChildren(...buttons);
+  }
+  animate(box, 'enter');
+  animate(answers, 'enter');
+  current.locked = false;
+  current.shownAt = performance.now();
+  if (!current.mode.blitz) startTimer();
 }
 
 // Countdown per question; running out counts as a wrong answer.
 function startTimer() {
   const current = game;
-  const seconds = current.mode.seconds ?? QUESTION_SECONDS;
+  const seconds = current.q.seconds ?? QUESTION_SECONDS;
   const deadline = performance.now() + seconds * 1000;
+  current.questionSeconds = seconds;
   const bar = $('timer-bar');
   const text = $('timer-text');
   const timer = $('timer');
+  let lastTick = null;
   const tick = () => {
     if (game !== current || current.locked) return;
     const left = Math.max(0, deadline - performance.now());
     bar.style.transform = `scaleX(${left / (seconds * 1000)})`;
-    text.textContent = `${Math.ceil(left / 1000)} s`;
+    const whole = Math.ceil(left / 1000);
+    text.textContent = `${whole} s`;
     timer.classList.toggle('urgent', left <= 3000);
-    if (left === 0) answer(current.mode.answer === 'map' ? pickMap.selection : null, null);
+    if (left <= 3000 && left > 0 && whole !== lastTick) play('tick');
+    lastTick = whole;
+    if (left === 0) answer(current.q.layout === 'map' ? pickMapSelection() : null, null);
     else current.timer = requestAnimationFrame(tick);
   };
   cancelAnimationFrame(current.timer);
   tick();
 }
 
-function answer(choice, button) {
-  if (game.locked) return;
-  game.locked = true;
-  cancelAnimationFrame(game.timer);
-  const correct = choice?.id === game.current.id;
-  game.answered += 1;
-  if (game.mode.answer === 'map') pickMap.reveal(game.current.id, choice?.id);
-  else for (const b of $('answers').children) {
-    b.disabled = true;
-    if (b.dataset.id === game.current.id) b.classList.add('correct');
+let pickMapRef = null;
+function pickMapSelection() {
+  return pickMapRef?.selection ?? null;
+}
+
+// Blitz: one clock for the whole run.
+function startBlitzClock() {
+  const current = game;
+  const bar = $('timer-bar');
+  const text = $('timer-text');
+  const timer = $('timer');
+  let lastTick = null;
+  const tick = () => {
+    if (game !== current || current.over) return;
+    const left = Math.max(0, current.deadline - performance.now());
+    bar.style.transform = `scaleX(${Math.min(1, left / (BLITZ_SECONDS * 1000))})`;
+    const whole = Math.ceil(left / 1000);
+    text.textContent = `${whole} s`;
+    timer.classList.toggle('urgent', left <= 10000);
+    if (left <= 5000 && left > 0 && whole !== lastTick) play('tick');
+    lastTick = whole;
+    if (left === 0) {
+      current.locked = true;
+      endGame(false, 'Zeit abgelaufen');
+    } else {
+      requestAnimationFrame(tick);
+    }
+  };
+  tick();
+}
+
+function answer(choiceId, button) {
+  const g = game;
+  if (!g || g.locked) return;
+  g.locked = true;
+  cancelAnimationFrame(g.timer);
+  const q = g.q;
+  const correct = choiceId != null && choiceId === q.correctId;
+  g.answered += 1;
+
+  if (q.layout === 'map') {
+    pickMapRef.reveal(q.correctId, choiceId);
+  } else {
+    for (const b of $('answers').children) {
+      b.disabled = true;
+      const opt = q.options.find((o) => o.id === b.dataset.id);
+      if (b.dataset.id === q.correctId) b.classList.add('correct');
+      if (opt?.reveal) b.append(el('small', { className: 'reveal', textContent: opt.reveal }));
+    }
   }
+
   if (correct) {
-    game.score += 1;
+    g.correct += 1;
+    g.streak += 1;
+    g.bestStreak = Math.max(g.bestStreak, g.streak);
+    const elapsed = (performance.now() - g.shownAt) / 1000;
+    const speed = g.mode.blitz ? 0 : Math.round(SPEED_BONUS * Math.max(0, 1 - elapsed / g.questionSeconds));
+    const m = multiplier(g.streak);
+    const points = Math.round((LEVEL_POINTS[g.item.difficulty] + speed) * m);
+    g.score += points;
+    floatText(`+${points}${m > 1 ? ` ×${String(m).replace('.', ',')}` : ''}`);
+    animate($('score-wrap'), 'bump');
+    navigator.vibrate?.(15);
+
+    let sound = g.streak % STREAK_STEP === 0 ? 'streak' : 'correct';
+    if (g.streak % STREAK_STEP === 0) toast(`🔥 ${g.streak} richtig in Folge!`, 'streak');
+    if (!g.mode.blitz && g.streak % LIFE_STREAK === 0) {
+      if (g.lives < LIVES) {
+        g.lives += 1;
+        toast('❤️ Extra-Leben!', 'life');
+      } else {
+        g.score += FULL_LIVES_BONUS;
+        toast(`⭐ +${FULL_LIVES_BONUS} Bonus`, 'life');
+      }
+      sound = 'life';
+    }
     // With no previous entries every score would be a "record", so a first
     // run only gets the fanfare at game over.
-    if (!game.record && game.best > 0 && game.score > game.best) {
-      game.record = true;
-      play('record');
-      celebrate();
-    } else {
-      play('correct');
+    if (!g.record && g.best > 0 && g.score > g.best) {
+      g.record = true;
+      sound = 'record';
+      toast('🏆 Neuer Rekord!', 'record');
+      confetti({ count: 80 });
     }
+    play(sound);
+    button?.classList.add('pop');
   } else {
+    g.streak = 0;
     button?.classList.add('wrong');
-    if (!choice) $('timer-text').textContent = 'Zeit abgelaufen';
-    game.lives -= 1;
+    if (choiceId == null && !g.mode.blitz) $('timer-text').textContent = 'Zeit!';
+    if (g.mode.blitz) {
+      g.deadline -= BLITZ_PENALTY * 1000;
+      floatText(`−${BLITZ_PENALTY} s`, 'minus');
+    } else {
+      g.lives -= 1;
+    }
+    g.missed.push(q.review);
     play('wrong');
     navigator.vibrate?.(150);
+    animate($('screen-game'), 'shake');
   }
   renderStatus();
-  const current = game;
+  renderStreak();
+  if (!correct && !g.mode.blitz) animate($('lives'), 'hurt');
+
+  const delay = g.mode.blitz ? (correct ? 450 : 1000) : correct ? 900 : q.layout === 'map' ? 2200 : 1700; // the map needs a moment to fly to the answer
   setTimeout(() => {
-    if (game !== current) return;
-    if (game.lives <= 0) endGame(false);
+    if (game !== g || g.over) return;
+    if (g.lives <= 0) endGame(false);
     else nextQuestion();
-  }, correct ? 800 : game.mode.answer === 'map' ? 2200 : 1600); // the map needs a moment to fly to the answer
+  }, delay);
 }
 
 // --- Game over & highscores --------------------------------------------------
@@ -587,17 +361,22 @@ async function fetchScores() {
 
 function renderScoreList(list, node, highlight) {
   if (!list?.length) {
-    node.replaceChildren(el('li', { className: 'empty', textContent: 'Noch keine Einträge.' }));
+    node.replaceChildren(el('li', { className: 'empty', textContent: 'Noch keine Einträge. Sei die oder der Erste!' }));
     return;
   }
   const fmt = new Intl.DateTimeFormat('de-DE', { dateStyle: 'medium' });
+  const medals = ['🥇', '🥈', '🥉'];
   node.replaceChildren(
-    ...list.map((e) => {
+    ...list.map((e, i) => {
+      const details = [fmt.format(new Date(e.date)), e.correct != null ? `${e.correct}/${e.answered} richtig` : `${e.answered} Fragen`];
+      if (e.bestStreak) details.push(`🔥 ${e.bestStreak}`);
+      details.push(formatDuration(e.durationSec));
       const li = el(
         'li',
         {},
-        el('span', { className: 'who' }, e.name, el('small', { textContent: `${fmt.format(new Date(e.date))} · ${e.answered} Fragen · ${formatDuration(e.durationSec)}` })),
-        el('span', { className: 'pts', textContent: e.score }),
+        el('span', { className: 'rank', textContent: medals[i] ?? `${i + 1}.` }),
+        el('span', { className: 'who' }, e.name, el('small', { textContent: details.join(' · ') })),
+        el('span', { className: 'pts', textContent: e.score.toLocaleString('de-DE') }),
       );
       if (highlight && e.date === highlight.date && e.name === highlight.name) li.classList.add('me');
       return li;
@@ -610,33 +389,63 @@ function formatDuration(sec) {
   return m ? `${m} min ${sec % 60} s` : `${sec} s`;
 }
 
-async function endGame(completed) {
+function renderReview(missed) {
+  const box = $('review');
+  box.hidden = !missed.length;
+  if (!missed.length) return;
+  const items = missed.slice(-REVIEW_MAX).map((r) => el('li', {}, r.flag ? flagImg(r.flag) : el('span', { className: 'review-dot', textContent: '📌' }), el('span', { textContent: r.text })));
+  box.querySelector('ul').replaceChildren(...items);
+}
+
+function stat(value, label) {
+  return el('div', { className: 'stat' }, el('strong', { textContent: value }), el('span', { textContent: label }));
+}
+
+async function endGame(completed, reason) {
   const finished = game;
+  if (finished.over) return;
   finished.over = true;
-  $('over-title').textContent = completed ? 'Alles geschafft! 🎉' : 'Spiel vorbei';
-  $('final-score').textContent = finished.score;
-  $('final-unit').textContent = finished.score === 1 ? 'Punkt' : 'Punkte';
-  $('over-mode').textContent = finished.mode.title;
+  finished.locked = true;
+  cancelAnimationFrame(finished.timer);
+  const duration = Math.round((Date.now() - finished.startedAt) / 1000);
+  $('over-title').textContent = completed ? 'Alles geschafft! 🎉' : reason ?? 'Spiel vorbei';
+  $('final-score').textContent = finished.score.toLocaleString('de-DE');
+  $('over-mode').textContent = `${finished.mode.icon} ${finished.mode.title}`;
+  const accuracy = finished.answered ? Math.round((finished.correct / finished.answered) * 100) : 0;
+  $('over-stats').replaceChildren(
+    stat(`${finished.correct}/${finished.answered}`, 'richtig'),
+    stat(`${accuracy} %`, 'Trefferquote'),
+    stat(`🔥 ${finished.bestStreak}`, 'beste Serie'),
+    stat(formatDuration(duration), 'Dauer'),
+  );
+  renderReview(finished.missed);
   const form = $('save-form');
   form.hidden = true;
   $('over-list').replaceChildren();
   show('over');
+  if (completed) confetti();
 
   let list = [];
   try {
     list = (await fetchScores())[finished.mode.id] ?? [];
   } catch {
     $('over-list').replaceChildren(el('li', { className: 'empty', textContent: 'Bestenliste nicht erreichbar.' }));
+    if (!finished.record) play('gameover');
     return;
   }
   renderScoreList(list, $('over-list'));
-  if (finished.score > 0 && finished.score > (list[0]?.score ?? 0)) {
+  const isRecord = finished.score > 0 && finished.score > (list[0]?.score ?? 0);
+  if (isRecord) {
     $('over-title').textContent = 'Neuer Rekord! 🏆';
     if (!finished.record) play('record');
     finished.record = true;
+    confetti();
+  } else if (!completed) {
+    play('gameover');
   }
   const qualifies = finished.score > 0 && (list.length < 10 || finished.score > list[list.length - 1].score);
   if (!qualifies) return;
+  if (!isRecord) confetti({ count: 70 });
 
   form.hidden = false;
   const input = $('player-name');
@@ -656,7 +465,9 @@ async function endGame(completed) {
           name,
           score: finished.score,
           answered: finished.answered,
-          durationSec: Math.round((Date.now() - finished.startedAt) / 1000),
+          correct: finished.correct,
+          bestStreak: finished.bestStreak,
+          durationSec: duration,
         }),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -672,11 +483,12 @@ async function endGame(completed) {
 }
 
 async function showHighscores(modeId = storage.get('scoreTab') ?? MODES[0].id) {
+  if (!MODES.some((m) => m.id === modeId)) modeId = MODES[0].id;
   show('highscores');
   const tabs = $('score-tabs');
   tabs.replaceChildren(
     ...MODES.map((m) => {
-      const b = el('button', { type: 'button', textContent: m.title });
+      const b = el('button', { type: 'button', textContent: `${m.icon} ${m.title}` });
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', m.id === modeId);
       b.addEventListener('click', () => {
@@ -699,6 +511,7 @@ async function showHighscores(modeId = storage.get('scoreTab') ?? MODES[0].id) {
 function show(name) {
   for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== `screen-${name}`;
   window.scrollTo(0, 0);
+  if (name === 'home') renderBestScores();
 }
 
 async function renderFlagCredits() {
@@ -741,6 +554,46 @@ function renderSoundToggles() {
   }
 }
 
+// Shows the current #1 score on each mode card.
+async function renderBestScores() {
+  try {
+    const scores = await fetchScores();
+    for (const badge of document.querySelectorAll('.mode-best')) {
+      const best = scores[badge.dataset.mode]?.[0];
+      badge.textContent = best ? `🏆 ${best.score.toLocaleString('de-DE')}` : '';
+      badge.title = best ? `Rekord von ${best.name}` : '';
+    }
+  } catch { /* offline: no badges */ }
+}
+
+function renderModes() {
+  const groups = GROUPS.map((group) => {
+    const modes = MODES.filter((m) => m.group === group.id);
+    return el(
+      'section',
+      { className: `mode-group mode-group-${group.id}` },
+      el('h2', { textContent: group.title }),
+      el(
+        'ul',
+        { className: 'mode-list' },
+        ...modes.map((mode) => {
+          const button = el(
+            'button',
+            { type: 'button', className: `mode-card accent-${mode.accent}` },
+            el('span', { className: 'mode-icon', textContent: mode.icon }),
+            el('span', { className: 'mode-text' }, el('strong', { textContent: mode.title }), el('small', { textContent: mode.hint })),
+            el('span', { className: 'mode-best' }),
+          );
+          button.querySelector('.mode-best').dataset.mode = mode.id;
+          button.addEventListener('click', () => startGame(mode));
+          return el('li', {}, button);
+        }),
+      ),
+    );
+  });
+  $('modes').replaceChildren(...groups);
+}
+
 function init() {
   renderSoundToggles();
   for (const b of document.querySelectorAll('.sound-toggle')) {
@@ -750,23 +603,21 @@ function init() {
       play('correct'); // short preview when switching on
     });
   }
-  $('mode-list').replaceChildren(
-    ...MODES.map((mode) => {
-      const button = el('button', { type: 'button' }, el('span', { className: 'mode-icon', textContent: mode.icon }), el('span', {}, mode.title, el('small', { textContent: mode.hint })));
-      button.addEventListener('click', () => startGame(mode));
-      return el('li', {}, button);
-    }),
-  );
+  renderModes();
+  renderBestScores();
   document.addEventListener('click', (event) => {
     const nav = event.target.closest('[data-nav]');
     if (nav) navigate(nav.dataset.nav);
   });
   $('quit').addEventListener('click', () => {
-    if (game && game.answered > 0 && !confirm('Spiel wirklich beenden?')) return;
+    if (game && !game.over && game.answered > 0 && !confirm('Spiel wirklich beenden?')) return;
+    if (game) game.over = true;
     game = null;
     show('home');
   });
   $('again').addEventListener('click', () => startGame(game.mode));
+  // Warm up the data so the first question appears instantly.
+  loadContext().then((c) => { ctx ??= c; }).catch(() => {});
 }
 
 init();

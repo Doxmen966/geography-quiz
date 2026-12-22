@@ -52,6 +52,28 @@ const SOUNDS = {
       tone(ac, { freq, start: 0.36, duration: 0.7, type: 'triangle', volume: 0.12 });
     }
   },
+  // Quick rising sparkle for every fifth right answer in a row.
+  streak(ac) {
+    [783.99, 987.77, 1174.66, 1567.98].forEach((freq, i) => tone(ac, { freq, start: i * 0.05, duration: 0.12, type: 'sine', volume: 0.18 }));
+  },
+  // Two-step "level up" jingle.
+  levelup(ac) {
+    tone(ac, { freq: 392, duration: 0.12, type: 'square', volume: 0.08 });
+    tone(ac, { freq: 523.25, start: 0.1, duration: 0.12, type: 'square', volume: 0.08 });
+    tone(ac, { freq: 783.99, start: 0.2, duration: 0.25, type: 'square', volume: 0.08 });
+  },
+  // Warm chord for an extra life.
+  life(ac) {
+    for (const freq of [523.25, 659.25, 783.99]) tone(ac, { freq, duration: 0.5, type: 'sine', volume: 0.15, slideTo: freq * 1.5 });
+  },
+  // Soft tick for the last seconds of the timer.
+  tick(ac) {
+    tone(ac, { freq: 1200, duration: 0.04, type: 'sine', volume: 0.08 });
+  },
+  // Descending "game over".
+  gameover(ac) {
+    [392, 349.23, 311.13, 261.63].forEach((freq, i) => tone(ac, { freq, start: i * 0.16, duration: i === 3 ? 0.5 : 0.18, type: 'triangle', volume: 0.2 }));
+  },
 };
 
 export function play(name) {
