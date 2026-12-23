@@ -3,7 +3,7 @@
   "short_name": "Geo-Quiz",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#f1f5f9",
-  "theme_color": "#1d4ed8",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
   "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }
